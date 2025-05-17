@@ -1,5 +1,7 @@
-import React, { useMemo, useState, useEffect, memo, Fragment } from 'react'
-import { useRouter } from 'next/router'
+'use client'
+
+import React, { useMemo, useState, useEffect } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 
 /* component */
 import { Row, Col, Card, Switch, Select, Tooltip, message } from 'antd'
@@ -10,10 +12,9 @@ import Scale from '@components/character-different/scale'
 /* mapping */
 import Actions from '@mapping/actions'
 import Skins from '@mapping/skins'
-import LanguageToRegion from '@mapping/language-to-region'
 
 /* helper */
-import { withTranslation, Router } from '@i18n'
+import { useTranslation } from '@/utils/translation'
 import {
   changeHairColorId,
   colorRemover as removeHairColor,
@@ -34,7 +35,7 @@ const useItemName = ({ region = 'GMS', version = '217', id }) => {
         .then((e) => e.json())
         .then((data) => updateName(data.description.name))
     }
-  }, [])
+  }, [id, region, version])
   return name
 }
 
@@ -48,12 +49,14 @@ const useMixItem = (item, mixColor) => {
   return [normal, mix]
 }
 
-function Share({ t, i18n: { language } }) {
+export default function Share() {
+  const { t } = useTranslation()
   const router = useRouter()
-  const characterQuery = decodeURIComponent(router.query.character) || ''
+  const searchParams = useSearchParams()
+  const characterQuery = decodeURIComponent(searchParams?.get('character') || '')
   const characterData = mergeRight(
     { selectedItems: { Hair: {}, Face: {} } },
-    JSON.parse(characterQuery.replace(/xxx/g, '"'))
+    characterQuery ? JSON.parse(characterQuery.replace(/xxx/g, '"')) : {}
   )
   const name = characterData.name || ''
   const [property, updateProperty] = useState({
@@ -87,15 +90,13 @@ function Share({ t, i18n: { language } }) {
       : faceId
   )
   const handleSaveCharacter = () => {
-    const characterList =
-      (localStorage.getItem('MAPLESALON_characters') &&
-        JSON.parse(localStorage.getItem('MAPLESALON_characters'))) ||
-      []
+    const savedCharacters = localStorage.getItem('MAPLESALON_characters')
+    const characterList = savedCharacters ? JSON.parse(savedCharacters) : []
     characterList.push({ ...characterData, id: new Date().getTime() })
     localStorage.setItem('MAPLESALON_characters', JSON.stringify(characterList))
     const toHomePage = () => {
       message.destroy()
-      Router.push('/')
+      router.push('/')
     }
     message.success(
       <span>
@@ -106,9 +107,9 @@ function Share({ t, i18n: { language } }) {
     )
   }
 
-  const skin = Skins.find(propEq('id', +characterData.skin))
-  const skinIcon = `https://maplestory.io/api/${skin.region}/${skin.version}/character/${skin.id}`
-  const skinName = t(skin.name)
+  const skin = Skins.find(propEq('id', characterData.skin ? Number(characterData.skin) : undefined))
+  const skinIcon = skin ? `https://maplestory.io/api/${skin.region}/${skin.version}/character/${skin.id}` : ''
+  const skinName = skin ? t(skin.name) : ''
 
   return useMemo(
     () => (
@@ -138,7 +139,9 @@ function Share({ t, i18n: { language } }) {
                     defaultValue={property.action}
                   >
                     {Actions.map(({ type, text }) => (
-                      <Select.Option value={type}>{t(text)}</Select.Option>
+                      <Select.Option key={type} value={type}>
+                        {t(text)}
+                      </Select.Option>
                     ))}
                   </Select>
                 </Col>
@@ -149,7 +152,7 @@ function Share({ t, i18n: { language } }) {
               </Row>
               <CharacterImage
                 characterData={_character}
-                resize={resize}
+                resize={typeof resize === 'string' ? parseFloat(resize) : resize}
                 square
               />
               <Scale onChange={handleChangeProperty('scale')} />
@@ -158,11 +161,12 @@ function Share({ t, i18n: { language } }) {
               {hairIcon && (
                 <figure className="item">
                   <div className="item-icon">
-                    <img src={hairIcon} />
+                    <img src={hairIcon} alt={hairName} />
                     {mixHairIcon && (
                       <img
                         src={mixHairIcon}
                         style={{ opacity: characterData.mixDye.hairOpacity }}
+                        alt="Mix hair"
                       />
                     )}
                   </div>
@@ -174,11 +178,12 @@ function Share({ t, i18n: { language } }) {
               {faceIcon && (
                 <figure className="item">
                   <div className="item-icon">
-                    <img src={faceIcon} />
+                    <img src={faceIcon} alt={faceName} />
                     {mixFaceIcon && (
                       <img
                         src={mixFaceIcon}
                         style={{ opacity: characterData.mixDye.faceOpacity }}
+                        alt="Mix face"
                       />
                     )}
                   </div>
@@ -189,7 +194,7 @@ function Share({ t, i18n: { language } }) {
               )}
               <figure className="item">
                 <div className="item-icon" style={{ height: 90 }}>
-                  <img src={skinIcon} />
+                  <img src={skinIcon} alt={skinName} />
                 </div>
                 <figcaption className="item-name">{skinName}</figcaption>
               </figure>
@@ -235,12 +240,6 @@ function Share({ t, i18n: { language } }) {
         `}</style>
       </div>
     ),
-    [property, hairName, faceName]
+    [property, hairName, faceName, t, name, characterData, router]
   )
 }
-
-Share.getInitialProps = async () => ({
-  namespacesRequired: ['index'],
-})
-
-export default withTranslation('index')(memo(Share))

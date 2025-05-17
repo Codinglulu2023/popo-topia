@@ -1,4 +1,6 @@
-import React, { memo } from 'react'
+'use client'
+
+import { useTranslation } from '@/utils/translation'
 import { Row, Col, Card } from 'antd'
 
 /* component */
@@ -9,10 +11,9 @@ import CharacterDifferent from '@components/character-different'
 import CharacterList from '@components/character-list'
 import RandomStyle from '@components/random-style'
 
-/* helper */
-import { withTranslation } from '@i18n'
+export default function Home() {
+  const { t } = useTranslation()
 
-function Home({ t }) {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24} lg={12} xl={8}>
@@ -39,9 +40,3 @@ function Home({ t }) {
     </Row>
   )
 }
-
-Home.getInitialProps = async () => ({
-  namespacesRequired: ['index'],
-})
-
-export default withTranslation('index')(memo(Home))
