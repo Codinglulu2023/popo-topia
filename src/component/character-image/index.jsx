@@ -64,8 +64,12 @@ const useCanvas = (square) => {
     if (canvas) {
       const dpr = window.devicePixelRatio || 1
       const rect = canvas.getBoundingClientRect()
-      canvas.width = rect.width * dpr
-      canvas.height = rect.height * dpr
+      const minWidth = 100
+      const minHeight = 150
+      canvas.width = Math.max(rect.width, minWidth) * dpr
+      canvas.height = Math.max(rect.height, minHeight) * dpr
+      canvas.style.width = Math.max(rect.width, minWidth) + 'px'
+      canvas.style.height = Math.max(rect.height, minHeight) + 'px'
     }
   }, [square])
   return canvasRef
@@ -213,6 +217,8 @@ const CharacterImage = ({ characterData, resize = 0.8, square }) => {
         .character-container {
           position: relative;
           width: 100%;
+          min-width: 100px;
+          min-height: 150px;
           padding-bottom: ${square ? '100%' : '150%'};
         }
         .character-container-image {
@@ -225,6 +231,8 @@ const CharacterImage = ({ characterData, resize = 0.8, square }) => {
           display: block;
           width: 100%;
           height: 100%;
+          min-width: 100px;
+          min-height: 150px;
           text-align: center;
         }
         .character-container-image__loading::after {
