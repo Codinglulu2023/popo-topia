@@ -21,7 +21,7 @@ import { Input, Col } from 'antd'
 import CharacterItem from './character-item'
 
 /* i18n */
-import { withTranslation } from '@i18n'
+import { withTranslation } from 'next-i18next'
 
 /* utils */
 import { includes, pipe, prop } from 'ramda'
@@ -115,8 +115,10 @@ const CharacterList = ({ t }) => {
   )
 }
 
-CharacterList.getInitialProps = async () => ({
-  namespacesRequired: ['index'],
+export const getStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale, ['index'])),
+  },
 })
 
 export default memo(withTranslation('index')(CharacterList))

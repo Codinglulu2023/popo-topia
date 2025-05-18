@@ -1,14 +1,27 @@
-import React, { memo, useState, useCallback } from 'react'
+import React, { memo, useState, useCallback, useEffect } from 'react'
+import dynamic from 'next/dynamic'
 import { Row, Col, Card, Dropdown, Menu, Modal, message } from 'antd'
 import { PlusOutlined, ImportOutlined, SnippetsOutlined } from '@ant-design/icons'
 
 /* component */
-import ApparanceTabs from '@components/apparance-tabs'
-import Preview from '@components/preview'
-import MixPreview from '@components/preview/mix-preview'
-import CharacterDifferent from '@components/character-different'
-import CharacterList from '@components/character-list'
-import DefaultCharacter from '@components/character-list/character-new/default-character'
+const ApparanceTabs = dynamic(() => import('@components/apparance-tabs'), {
+  ssr: false
+})
+const Preview = dynamic(() => import('@components/preview'), {
+  ssr: false
+})
+const MixPreview = dynamic(() => import('@components/preview/mix-preview'), {
+  ssr: false
+})
+const CharacterDifferent = dynamic(() => import('@components/character-different'), {
+  ssr: false
+})
+const CharacterList = dynamic(() => import('@components/character-list'), {
+  ssr: false
+})
+const DefaultCharacter = dynamic(() => import('@components/character-list/character-new/default-character'), {
+  ssr: false
+})
 
 /* store */
 import { useDispatch } from '@store'
@@ -18,13 +31,19 @@ import { CHARACTER_APPEND } from '@store/character'
 import importCharactersFromFile from '@utils/import-characters-from-file'
 
 /* helper */
-import { withTranslation } from '@i18n'
+import { withTranslation } from 'next-i18next'
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 
 function Home({ t }) {
   const dispatch = useDispatch()
+  const [isClient, setIsClient] = useState(false)
   const [modalVisible, setModalVisible] = useState(false)
   const [selectCharacter, setSelectCharacter] = useState(null)
   const [isLoading, setIsLoading] = useState(false)
+
+  useEffect(() => {
+    setIsClient(true)
+  }, [])
 
   const handleImportFile = useCallback((e) => {
     const files = e.target.files
@@ -67,6 +86,10 @@ function Home({ t }) {
       </Menu.Item>
     </Menu>
   )
+
+  if (!isClient) {
+    return <div>Loading...</div> // 服务端渲染时的占位符
+  }
 
   return (
     <Row gutter={[16, 16]}>
@@ -119,8 +142,10 @@ function Home({ t }) {
   )
 }
 
-Home.getInitialProps = async () => ({
-  namespacesRequired: ['index'],
+export const getStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale, ['index'])),
+  },
 })
 
-export default withTranslation('index')(Home)
+export default withTranslation('index')(memo(Home))

@@ -13,7 +13,7 @@ import { formatHairId } from '@utils/group-hair'
 import { F, includes, keys, isEmpty } from 'ramda'
 
 /* i18n */
-import { withTranslation } from '@i18n'
+import { withTranslation } from 'next-i18next'
 
 /* mapping */
 import HairColors from '@mapping/hair-color'
@@ -221,8 +221,10 @@ const MixDyeHair = ({ tabType, t }) => {
   )
 }
 
-MixDyeHair.getInitialProps = async () => ({
-  namespacesRequired: ['index'],
+export const getStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale, ['index'])),
+  },
 })
 
 export default withTranslation('index')(MixDyeHair)

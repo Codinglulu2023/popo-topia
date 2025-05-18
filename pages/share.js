@@ -1,5 +1,7 @@
 import React, { useMemo, useState, useEffect, memo, Fragment } from 'react'
 import { useRouter } from 'next/router'
+import { withTranslation } from 'next-i18next'
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 
 /* component */
 import { Row, Col, Card, Switch, Select, Tooltip, message } from 'antd'
@@ -13,7 +15,6 @@ import Skins from '@mapping/skins'
 import LanguageToRegion from '@mapping/language-to-region'
 
 /* helper */
-import { withTranslation, Router } from '@i18n'
 import {
   changeHairColorId,
   colorRemover as removeHairColor,
@@ -50,10 +51,17 @@ const useMixItem = (item, mixColor) => {
 
 function Share({ t, i18n: { language } }) {
   const router = useRouter()
-  const characterQuery = decodeURIComponent(router.query.character) || ''
+  const characterQuery = decodeURIComponent(router.query.character || '') || ''
   const characterData = mergeRight(
     { selectedItems: { Hair: {}, Face: {} } },
-    JSON.parse(characterQuery.replace(/xxx/g, '"'))
+    (() => {
+      try {
+        return JSON.parse(characterQuery.replace(/xxx/g, '"')) || {}
+      } catch (e) {
+        console.warn('Failed to parse character data:', e)
+        return {}
+      }
+    })()
   )
   const name = characterData.name || ''
   const [property, updateProperty] = useState({
@@ -76,14 +84,14 @@ function Share({ t, i18n: { language } }) {
   const [hairIcon, mixHairIcon] = useMixItem(
     characterData.selectedItems.Hair,
     characterData.mixDye?.hairColorId
-      ? changeHairColorId(hairId, characterData.mixDye.hairColorId)
+      ? changeHairColorId(hairId, characterData.mixDye.hairColorId) || hairId
       : hairId
   )
   const faceId = characterData.selectedItems.Face.id
   const [faceIcon, mixFaceIcon] = useMixItem(
     characterData.selectedItems.Face,
     characterData.mixDye?.faceColorId
-      ? changeFaceColorId(faceId, characterData.mixDye.faceColorId)
+      ? changeFaceColorId(faceId, characterData.mixDye.faceColorId) || faceId
       : faceId
   )
   const handleSaveCharacter = () => {
@@ -239,8 +247,12 @@ function Share({ t, i18n: { language } }) {
   )
 }
 
-Share.getInitialProps = async () => ({
-  namespacesRequired: ['index'],
-})
+export const getServerSideProps = async ({ locale, query }) => {
+  return {
+    props: {
+      ...(await serverSideTranslations(locale, ['index'])),
+    },
+  }
+}
 
 export default withTranslation('index')(memo(Share))

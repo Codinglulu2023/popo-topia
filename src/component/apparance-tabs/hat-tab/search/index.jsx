@@ -8,7 +8,7 @@ import { SEARCH_UPDATE } from '@store/search'
 /* components */
 import { Input, Row, Col, Select } from 'antd'
 
-import { withTranslation } from '@i18n'
+import { withTranslation } from 'next-i18next'
 
 const SearchBar = ({ t }) => {
   const [searchParam, dispatch] = useStore('search.hat')
@@ -53,8 +53,10 @@ const SearchBar = ({ t }) => {
   )
 }
 
-SearchBar.getInitialProps = async () => ({
-  namespacesRequired: ['index'],
+export const getStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale, ['index'])),
+  },
 })
 
 export default memo(withTranslation('index')(SearchBar))

@@ -20,7 +20,7 @@ import groupFace, { formatFaceId } from '@utils/group-face'
 import { F, includes, keys } from 'ramda'
 
 /* i18n */
-import { withTranslation } from '@i18n'
+import { withTranslation } from 'next-i18next'
 
 /* mapping */
 import FaceColors from '@mapping/face-color'
@@ -214,8 +214,10 @@ const MixDyeFace = ({ t }) => {
   )
 }
 
-MixDyeFace.getInitialProps = async () => ({
-  namespacesRequired: ['index'],
+export const getStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale, ['index'])),
+  },
 })
 
 export default withTranslation('index')(MixDyeFace)

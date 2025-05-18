@@ -9,7 +9,7 @@ import useChangedCharacter from '@hooks/use-changed-character'
 
 /* helper */
 import { clone, map, pipe, assoc, includes } from 'ramda'
-import { withTranslation } from '@i18n'
+import { withTranslation } from 'next-i18next'
 
 /* mapping */
 import Emotions from '@mapping/emotions'

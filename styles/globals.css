@@ -12,3 +12,10 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
+:root {
+  --ant-primary-color: #4BD6B1;
+  --ant-primary-color-hover: #5ee0bd;
+  --ant-primary-color-active: #3ac49f;
+  --ant-primary-color-outline: rgba(75, 214, 177, 0.2);
+}

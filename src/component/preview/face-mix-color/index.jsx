@@ -133,26 +133,34 @@ const FaceColorPreview = () => {
   const [mixFaceOpacity, changeOpacity] = useState(0.5)
   const [faces] = useStore('face')
   const currentFace = useMemo(
-    () =>
-      (faces[2000] && faceId && faces[formatFaceId(faceId)]) || { colors: {} },
+    () => {
+      const formattedId = formatFaceId(faceId);
+      return (faces[2000] && faceId && formattedId !== null && faces[formattedId]) || { colors: {} };
+    },
     [faces, faceId]
   )
 
   const handleChange = useCallback(
     (faceId, mixFaceColorId, mixFaceOpacity) => {
+      const colorId = getFaceColorId(faceId);
+      if (colorId === null) {
+        console.warn('Invalid face id', faceId);
+        return;
+      }
+      
       dispatch({
         type: UPDATE_CHARACTER,
         payload: {
           face: {
             id: faceId,
-            colorId: getFaceColorId(faceId),
+            colorId,
             region: regionData.region,
             version: regionData.version,
           },
           mixFaceColorId,
           mixFaceOpacity,
         },
-      })
+      });
     },
     [regionData.region, regionData.version]
   )

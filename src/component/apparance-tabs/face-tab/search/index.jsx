@@ -8,7 +8,7 @@ import { SEARCH_UPDATE } from '@store/search'
 import { Input, Row, Col, Select } from 'antd'
 
 /* i18n */
-import { withTranslation } from '@i18n'
+import { withTranslation } from 'next-i18next'
 
 /* utils */
 import { debounce } from 'throttle-debounce'
@@ -55,8 +55,10 @@ const SearchBar = ({ t }) => {
   )
 }
 
-SearchBar.getInitialProps = async () => ({
-  namespacesRequired: ['index'],
+export const getStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale, ['index'])),
+  },
 })
 
 export default memo(withTranslation('index')(SearchBar))

@@ -8,7 +8,7 @@ import { UPDATE_CHARACTER } from '@store/meta'
 import { Popover, Checkbox } from 'antd'
 
 /* i18n */
-import { withTranslation } from '@i18n'
+import { withTranslation } from 'next-i18next'
 
 /* hooks */
 import { useHairCheck, useFaceCheck } from '@hooks/use-check-data'
@@ -152,8 +152,10 @@ const RandomStyle = ({ t }) => {
   )
 }
 
-RandomStyle.getInitialProps = async () => ({
-  namespacesRequired: ['index'],
+export const getStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale, ['index'])),
+  },
 })
 
 export default withTranslation('index')(RandomStyle)
