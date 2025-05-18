@@ -1,6 +1,6 @@
 const API_DATA_URL = 'https://maplestory.io'
 const SIMULATOR_URL = 'https://maples.im'
-const SIMULATOR_NAME = 'Maples.im'
+const SIMULATOR_NAME = 'local file'
 
 module.exports = {
   API_DATA_URL,

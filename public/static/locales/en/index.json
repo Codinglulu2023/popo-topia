@@ -10,8 +10,8 @@
 
   
   "character_apparance": "Apparance",
-  "character_comparison": "Character Comparison",
-  "character_list": "Character List",
+  "character_comparison": "Popo Comparison",
+  "character_list": "Popo List",
   "character_preview_all_color": "Preview Popo",
   "character_preview_mix_color": "Preview with Mix-dye",
   "item_history": "Item History",
@@ -27,9 +27,9 @@
   "filter_gender_female": "Female",
   
   "character_animation": "Animation",
-  "edit_character_name": "Edit Character Name",
-  "type_character_name": "Character Name",
-  "search_character": "Search Character",
+  "edit_character_name": "Edit Popo Name",
+  "type_character_name": "Popo Name",
+  "search_character": "Search Popo",
   "reset_character": "Reset",
   "save_character": "Save",
   "not_thing_change": "Nothing Change",
@@ -68,7 +68,7 @@
   "tab_ears": "Ears",
   "tab_emotion": "Emotion",
   "tab_hat": "Hat",
-  "tab_overall": "Overall",
+  "tab_overall": "Outfit",
   "tab_mix_dye_hair": "Mix-dye Hair",
   "tab_mix_dye_face": "Mix-dye Face",
 

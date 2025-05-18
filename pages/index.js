@@ -7,7 +7,6 @@ import Preview from '@components/preview'
 import MixPreview from '@components/preview/mix-preview'
 import CharacterDifferent from '@components/character-different'
 import CharacterList from '@components/character-list'
-import RandomStyle from '@components/random-style'
 
 /* helper */
 import { withTranslation } from '@i18n'
@@ -22,7 +21,6 @@ function Home({ t }) {
         <Card
           title={t('character_comparison')}
           bordered={false}
-          extra={<RandomStyle />}
         >
           <CharacterDifferent />
         </Card>

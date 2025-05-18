@@ -8,8 +8,8 @@
   "comma": ", ",
 
   "character_apparance": "角色外观",
-  "character_comparison": "比较",
-  "character_list": "角色列表",
+  "character_comparison": "Popo 比较",
+  "character_list": "Popo 列表",
   "character_preview_all_color": "预览所有外观",
   "character_preview_mix_color": "预览所有混染",
   "item_history": "使用纪录",
@@ -25,9 +25,9 @@
   "filter_gender_female": "女",
 
   "character_animation": "动画",
-  "edit_character_name": "编辑角色名称",
-  "type_character_name": "角色名称",
-  "search_character": "搜寻角色",
+  "edit_character_name": "编辑 Popo 名称",
+  "type_character_name": "Popo 名称",
+  "search_character": "搜寻 Popo",
   "reset_character": "重置",
   "save_character": "储存",
   "not_thing_change": "尚未变更",

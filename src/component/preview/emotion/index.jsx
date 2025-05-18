@@ -1,7 +1,7 @@
-import { memo, useMemo, useCallback } from 'react'
+import { memo, useMemo } from 'react'
 
 /* components */
-import { Table } from 'antd'
+import { Row, Col } from 'antd'
 import CharacterImage from '@components/character-image'
 
 /* hooks */
@@ -14,57 +14,39 @@ import { withTranslation } from '@i18n'
 /* mapping */
 import Emotions from '@mapping/emotions'
 
-const generateTableData = (currentCharacter, t) => {
-  const columns = Emotions.map(({ text, type }, index) => {
-    const title = t(text)
-    return {
-      id: type,
-      title: includes(type, ['default', 'qBlue']) ? (
-        <span>{title}</span>
-      ) : (
-        <img
-          src={`/emotions/${type}.png`}
-          alt={title}
-          title={title}
-          style={{ width: 32 }}
-        />
-      ),
-      dataIndex: index,
-      width: 100,
-      align: 'center',
-      render: (data) => (
-        <div style={{ display: 'inline-block', width: '100px' }}>
-          <CharacterImage characterData={data} />
-        </div>
-      ),
-    }
-  })
-  const data = map(
-    ({ type }) => pipe(clone, assoc('emotion', type))(currentCharacter),
-    Emotions
-  )
-  return {
-    columns,
-    data,
-  }
-}
-
 const EmotionPreview = ({ t }) => {
   const [{ changedCharacter }] = useChangedCharacter()
 
-  const tableData = useMemo(() => generateTableData(changedCharacter, t), [
-    changedCharacter,
-    t,
-  ])
+  const emotionItems = useMemo(() => 
+    Emotions.map(({ text, type }) => {
+      const title = t(text)
+      const characterData = pipe(clone, assoc('emotion', type))(changedCharacter)
+      
+      return (
+        <Col xs={12} sm={8} md={6} lg={4} key={type} style={{ marginBottom: '20px', textAlign: 'center' }}>
+          <div>
+            {includes(type, ['default', 'qBlue']) ? (
+              <div style={{ marginBottom: '8px', fontSize: '14px' }}>{title}</div>
+            ) : (
+              <img
+                src={`/emotions/${type}.png`}
+                alt={title}
+                title={title}
+                style={{ width: 32, marginBottom: '8px' }}
+              />
+            )}
+          </div>
+          <div style={{ display: 'inline-block', width: '100px' }}>
+            <CharacterImage characterData={characterData} />
+          </div>
+        </Col>
+      )
+    }), [changedCharacter, t])
 
   return (
-    <Table
-      dataSource={[tableData.data]}
-      columns={tableData.columns}
-      scroll={{ x: true }}
-      size="middle"
-      pagination={false}
-    />
+    <Row gutter={[16, 16]} justify="center">
+      {emotionItems}
+    </Row>
   )
 }
 
