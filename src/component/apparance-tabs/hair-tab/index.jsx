@@ -23,19 +23,24 @@ const HairTab = () => {
   const [isFirstRender, updateFirstRender] = useState(true)
   const [hairs, dispatch] = useStore('hair')
   const { region, version, hair: hairRegion } = useHairCheck()
-  const [{ id: hairId, colorId }] = useStore('meta.character.hair', '')
+  const [characterHair = {}] = useStore('meta.character.hair', {})
+  const { id: hairId, colorId } = characterHair
   const [searchParam] = useStore('search.hair')
   const [width] = useStore('search.tabWidth')
 
   const hairsValues = useMemo(() => Object.values(hairs), [hairs])
-
   const searchedHair = hairsValues
-    .filter(({ colors }) => colors && colors[colorId])
+    .filter(({ colors }) => colors && Object.keys(colors).length > 0)
     .filter(
-      ({ name, colors: { [colorId]: { requiredGender } = {} } }) =>
-        name.toUpperCase().indexOf(searchParam.name.toUpperCase()) !== -1 &&
-        (!searchParam.gender || requiredGender === +searchParam.gender)
+      ({ name, colors }) => {
+        const firstColor = Object.values(colors)[0] || {}
+        const requiredGender = firstColor.requiredGender
+        
+        return name.toUpperCase().indexOf(searchParam.name.toUpperCase()) !== -1 &&
+          (!searchParam.gender || requiredGender === +searchParam.gender)
+      }
     )
+
   useEffect(
     () => () => {
       dispatch({
@@ -55,16 +60,13 @@ const HairTab = () => {
       updateFirstRender(false)
       return searchParam.scrollTop
     } else {
-      const index = searchedHair.findIndex(propEq('id', formatHairId(hairId)))
+      const index = hairId ? searchedHair.findIndex(propEq('id', formatHairId(hairId))) : 0
       return index !== -1 ? (Math.floor(index / CLOUMN_COUNT) - 1) * 95 : 0
     }
   }, [searchedHair.length, colorId, CLOUMN_COUNT])
   const renderKey = useMemo(
     () => Math.random().toString(36).slice(2, 7),
-    [
-      // hairId,
-      initHeight,
-    ]
+    [initHeight]
   )
   const perWidth = width / CLOUMN_COUNT
   return (

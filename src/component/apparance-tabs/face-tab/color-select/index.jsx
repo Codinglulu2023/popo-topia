@@ -1,4 +1,4 @@
-import { memo, useMemo, useCallback } from 'react'
+import { memo, useMemo, useCallback, useEffect } from 'react'
 import { useStore } from '@store'
 
 /* action */
@@ -63,6 +63,14 @@ const ColorSelect = () => {
     },
     [currentFace, faceId, region, version]
   )
+
+  // Set default color to black (id: '0') when no color is selected
+  useEffect(() => {
+    if (!colorId && Object.keys(faces).length > 0) {
+      handleChange({ target: { value: '0' } })
+    }
+  }, [faces, colorId])
+
   return (
     <ul className="select">
       {colors.map(({ id, color }) => (
@@ -73,7 +81,7 @@ const ColorSelect = () => {
             id={`color-select-${id}`}
             className="select-item-checkbox"
             value={id}
-            checked={+id === +colorId}
+            checked={+id === +(colorId || '0')}
             onChange={handleChange}
           />
           <label

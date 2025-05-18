@@ -23,16 +23,22 @@ const FaceTab = () => {
   const [isFirstRender, updateFirstRender] = useState(true)
   const [faces, dispatch] = useStore('face')
   const { region, version, face: faceRegion } = useFaceCheck()
-  const [{ id: faceId, colorId }] = useStore('meta.character.face', '')
+  const [characterFace = {}] = useStore('meta.character.face', {})
+  const { id: faceId, colorId } = characterFace
   const [searchParam] = useStore('search.face')
   const [width] = useStore('search.tabWidth')
+  
   const facesValues = useMemo(() => Object.values(faces), [faces])
   const searchedFace = facesValues
-    .filter(({ colors }) => colors && colors[colorId])
+    .filter(({ colors }) => colors && Object.keys(colors).length > 0)
     .filter(
-      ({ name, colors: { [colorId]: { requiredGender } = {} } }) =>
-        name.toUpperCase().indexOf(searchParam.name.toUpperCase()) !== -1 &&
-        (!searchParam.gender || requiredGender === +searchParam.gender)
+      ({ name, colors }) => {
+        const firstColor = Object.values(colors)[0] || {}
+        const requiredGender = firstColor.requiredGender
+        
+        return name.toUpperCase().indexOf(searchParam.name.toUpperCase()) !== -1 &&
+          (!searchParam.gender || requiredGender === +searchParam.gender)
+      }
     )
 
   useEffect(
@@ -48,15 +54,14 @@ const FaceTab = () => {
     },
     []
   )
+
   const CLOUMN_COUNT = width < 400 ? 4 : 5
   const initHeight = useMemo(() => {
     if (searchParam.scrollTop && isFirstRender) {
       updateFirstRender(false)
       return searchParam.scrollTop
     } else {
-      const index = faceId
-        ? searchedFace.findIndex(propEq('id', formatFaceId(faceId) + ''))
-        : -1
+      const index = faceId ? searchedFace.findIndex(propEq('id', formatFaceId(faceId))) : 0
       return index !== -1 ? (Math.floor(index / CLOUMN_COUNT) - 1) * 95 : 0
     }
   }, [searchedFace.length, colorId, CLOUMN_COUNT])
@@ -65,6 +70,7 @@ const FaceTab = () => {
     () => Math.random().toString(36).slice(2, 7),
     [initHeight]
   )
+
   const perWidth = width / CLOUMN_COUNT
   return (
     <div>
