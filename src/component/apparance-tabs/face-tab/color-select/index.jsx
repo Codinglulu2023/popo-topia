@@ -90,58 +90,61 @@ const ColorSelect = () => {
           display: flex;
           margin: 0;
           margin-top: 4px;
-          padding: 8px;
+          padding: 4px;
           list-style: none;
-          background: linear-gradient(135deg, rgba(75, 214, 177, 0.1), rgba(255, 198, 88, 0.1));
-          border-radius: 16px;
-          gap: 6px;
+          background: linear-gradient(135deg, rgba(75, 214, 177, 0.08), rgba(255, 198, 88, 0.08));
+          border-radius: 10px;
+          gap: 3px;
           box-shadow: 
-            0 4px 12px rgba(75, 214, 177, 0.08),
-            inset 0 -2px 6px rgba(255, 198, 88, 0.1);
+            0 2px 6px rgba(75, 214, 177, 0.06),
+            inset 0 1px 2px rgba(255, 255, 255, 0.2);
         }
         .select-item {
           flex: 1;
-          max-width: 36px;
+          max-width: 22px;
           transform: translateY(0);
-          animation: float 3s ease-in-out infinite;
+          animation: bounce 2s ease-in-out infinite;
         }
         .select-item:nth-child(odd) {
-          animation-delay: 1.5s;
+          animation-delay: 0.5s;
         }
-        @keyframes float {
+        .select-item:nth-child(3n) {
+          animation-delay: 1s;
+        }
+        @keyframes bounce {
           0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-2px); }
+          50% { transform: translateY(-1px) scale(1.05); }
         }
         .select-item-checkbox {
           display: none;
         }
         .select-item-checkbox:checked + .select-item-block {
-          transform: scale(0.92);
-          border: 2px solid #4BD6B1;
+          transform: scale(0.9);
+          border: 1.5px solid #4BD6B1;
           box-shadow: 
-            0 0 12px rgba(75, 214, 177, 0.3),
-            inset 0 2px 4px rgba(255, 255, 255, 0.4);
+            0 0 6px rgba(75, 214, 177, 0.25),
+            inset 0 1px 2px rgba(255, 255, 255, 0.3);
         }
         .select-item-block {
           display: block;
           width: 100%;
           padding-bottom: 100%;
           position: relative;
-          border-radius: 12px;
-          transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-          border: 2px solid transparent;
+          border-radius: 6px;
+          transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+          border: 1.5px solid transparent;
           box-shadow: 
-            0 2px 8px rgba(0, 0, 0, 0.05),
-            inset 0 2px 4px rgba(255, 255, 255, 0.2);
+            0 1px 3px rgba(0, 0, 0, 0.04),
+            inset 0 1px 2px rgba(255, 255, 255, 0.15);
         }
         .select-item-block:hover {
-          transform: scale(1.15) translateY(-2px) rotate(-5deg);
+          transform: scale(1.1) translateY(-1px) rotate(-2deg);
           box-shadow: 
-            0 6px 16px rgba(75, 214, 177, 0.2),
-            inset 0 2px 4px rgba(255, 255, 255, 0.4);
+            0 3px 8px rgba(75, 214, 177, 0.15),
+            inset 0 1px 2px rgba(255, 255, 255, 0.25);
         }
         .select-item-block__none {
-          filter: contrast(0.7) opacity(0.5);
+          filter: contrast(0.7) opacity(0.4);
           cursor: not-allowed;
           transform: none !important;
           animation: none !important;
