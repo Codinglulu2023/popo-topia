@@ -2,7 +2,7 @@
 import { Switch } from 'antd'
 
 /* helper */
-import { withTranslation } from '@i18n'
+import { withTranslation } from 'next-i18next'
 
 const FrontBackSwitch = ({ t, checked, onChange }) => (
   <Switch
@@ -13,8 +13,10 @@ const FrontBackSwitch = ({ t, checked, onChange }) => (
   />
 )
 
-FrontBackSwitch.getInitialProps = async () => ({
-  namespacesRequired: ['index'],
+export const getStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale, ['index'])),
+  },
 })
 
 export default withTranslation('index')(FrontBackSwitch)

@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, useEffect } from 'react'
-
+import dynamic from 'next/dynamic'
 import { useStore } from '@store'
 
 import characterImage from '@utils/character-image'
@@ -96,10 +96,45 @@ const useCanvas = (square) => {
   return canvasRef
 }
 
+// 使用 dynamic import 避免服务端渲染
+const Canvas = dynamic(() => Promise.resolve(({ children, width, height, className }) => (
+  <canvas ref={children} width={width} height={height} className={className} />
+)), {
+  ssr: false
+})
+
 const CharacterImage = ({ characterData, resize = 0.8, square }) => {
   const [regionData] = useStore('meta.region', {})
   const [isLoading, updateState] = useState(true)
-  const canvasRef = useCanvas(square)
+  const [isClient, setIsClient] = useState(false)
+  const [dimensions, setDimensions] = useState({ width: 100, height: 150 })
+  const canvasRef = useRef(null)
+
+  useEffect(() => {
+    setIsClient(true)
+    
+    // 计算画布尺寸
+    const calculateDimensions = () => {
+      const dpr = window.devicePixelRatio || 1
+      if (square) {
+        const size = 100 * dpr
+        setDimensions({ width: size, height: size })
+      } else {
+        setDimensions({
+          width: 100 * dpr,
+          height: 150 * dpr
+        })
+      }
+    }
+
+    calculateDimensions()
+    window.addEventListener('resize', calculateDimensions)
+    
+    return () => {
+      window.removeEventListener('resize', calculateDimensions)
+    }
+  }, [square])
+
   const {
     character,
     mixedCharacter,
@@ -121,32 +156,44 @@ const CharacterImage = ({ characterData, resize = 0.8, square }) => {
       hasCharacter &&
       characterData.mixDye &&
       characterData.mixDye.hairColorId &&
-      characterData.selectedItems.Hair &&
-      getHairColorId(characterData.selectedItems.Hair?.id) !==
-        +characterData.mixDye.hairColorId
+      characterData.selectedItems.Hair
     ) {
-      const copyCharacter = clone(characterData)
-      copyCharacter.selectedItems.Hair.id =
-        formatHairId(characterData.selectedItems.Hair?.id) * 10 +
-        +characterData.mixDye.hairColorId
-      mixedCharacter = characterImage(copyCharacter, dataInformation)
-      hairOpacity = characterData.mixDye.hairOpacity
+      const currentHairColorId = getHairColorId(characterData.selectedItems.Hair?.id);
+      const targetHairColorId = +characterData.mixDye.hairColorId;
+      
+      if (currentHairColorId !== null && currentHairColorId !== targetHairColorId) {
+        const copyCharacter = clone(characterData);
+        const newHairId = formatHairId(characterData.selectedItems.Hair?.id);
+        
+        if (newHairId !== null) {
+          copyCharacter.selectedItems.Hair.id = newHairId * 10 + targetHairColorId;
+          mixedCharacter = characterImage(copyCharacter, dataInformation);
+          hairOpacity = characterData.mixDye.hairOpacity;
+        }
+      }
     }
     if (
       hasCharacter &&
       characterData.mixDye &&
       characterData.mixDye.faceColorId &&
-      characterData.selectedItems.Face &&
-      getFaceColorId(characterData.selectedItems.Face?.id) !==
-        +characterData.mixDye.faceColorId
+      characterData.selectedItems.Face
     ) {
-      const transparentCharacter = transparentifyCharacter(characterData)
-      transparentCharacter.selectedItems.Face.id = changeFaceColorId(
-        characterData.selectedItems.Face.id,
-        characterData.mixDye.faceColorId
-      )
-      mixedFaceCharacter = characterImage(transparentCharacter, dataInformation)
-      faceOpacity = characterData.mixDye.faceOpacity
+      const currentFaceColorId = getFaceColorId(characterData.selectedItems.Face?.id);
+      const targetFaceColorId = +characterData.mixDye.faceColorId;
+      
+      if (currentFaceColorId !== null && currentFaceColorId !== targetFaceColorId) {
+        const transparentCharacter = transparentifyCharacter(characterData);
+        const newFaceId = changeFaceColorId(
+          characterData.selectedItems.Face.id,
+          characterData.mixDye.faceColorId
+        );
+        
+        if (newFaceId !== null) {
+          transparentCharacter.selectedItems.Face.id = newFaceId;
+          mixedFaceCharacter = characterImage(transparentCharacter, dataInformation);
+          faceOpacity = characterData.mixDye.faceOpacity;
+        }
+      }
     }
     return {
       character: hasCharacter
@@ -158,14 +205,19 @@ const CharacterImage = ({ characterData, resize = 0.8, square }) => {
       faceOpacity,
     }
   }, [characterData, square])
+
   useEffect(() => {
+    if (!isClient || !canvasRef.current) return
+
     updateState(true)
     let _timer
     let _promise = {}
     const canvas = canvasRef.current
     const ctx = canvas.getContext('2d')
+    
     ctx.clearRect(0, 0, canvas.width, canvas.height)
     cancelAnimationFrame(_timer)
+    
     _promise = Promise.all(
       [character, mixedCharacter, mixedFaceCharacter]
         .filter(notEmpty)
@@ -177,99 +229,108 @@ const CharacterImage = ({ characterData, resize = 0.8, square }) => {
           let start = null
           let currentFrame = 0
           const frameCount = successes[0].frames.length
+          
           const renderGif = (timestamp) => {
+            if (!canvasRef.current) return
+            
             const ms = timestamp - start
-            const currentFrameDelay =
-              successes[0].frames[currentFrame].delay * 10
+            const currentFrameDelay = successes[0].frames[currentFrame].delay * 10
+            
             if (ms > currentFrameDelay || !start) {
-              currentFrame =
-                start && currentFrame + 1 < frameCount ? currentFrame + 1 : 0
+              currentFrame = start && currentFrame + 1 < frameCount ? currentFrame + 1 : 0
               start = timestamp
+              
               ctx.clearRect(0, 0, canvas.width, canvas.height)
               renderCharacter(canvas, successes, {
                 frame: currentFrame,
                 mixedCharacter,
                 hairOpacity,
                 faceOpacity,
-                resize
+                resize,
+                square
               })
             }
             _timer = requestAnimationFrame(renderGif)
           }
+          
           _timer = requestAnimationFrame(renderGif)
         } else {
           renderCharacter(canvas, successes, {
             mixedCharacter,
             hairOpacity,
             faceOpacity,
-            resize
+            resize,
+            square
           })
         }
-      } else {
-        updateState(false)
       }
+      updateState(false)
     })
+
     return () => {
-      _promise.cancel && _promise.cancel()
-      const cancelAnimationFrame =
-        window.cancelAnimationFrame || window.mozCancelAnimationFrame
       cancelAnimationFrame(_timer)
+      if (_promise.cancel) _promise.cancel()
     }
-  }, [
-    character,
-    mixedCharacter,
-    mixedFaceCharacter,
-    hairOpacity,
-    faceOpacity,
-    resize,
-    square,
-  ])
+  }, [isClient, character, mixedCharacter, mixedFaceCharacter, resize, square])
+
+  if (!isClient) {
+    return (
+      <div 
+        style={{ 
+          width: square ? '100px' : '100px', 
+          height: square ? '100px' : '150px',
+          background: '#f0f0f0'
+        }} 
+      />
+    )
+  }
 
   return (
-    <div className="character-container">
-      <canvas className="character-container-image" ref={canvasRef} />
+    <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+      <Canvas
+        width={dimensions.width}
+        height={dimensions.height}
+        className="character-canvas"
+      >
+        {(ref) => {
+          canvasRef.current = ref
+          return null
+        }}
+      </Canvas>
       {isLoading && (
-        <div
-          className={`character-container-image character-container-image__loading`}
-        />
+        <div 
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: 'rgba(255, 255, 255, 0.8)'
+          }}
+        >
+          <div className="loading-spinner" />
+        </div>
       )}
-      <style jsx>{`
-        .character-container {
-          position: relative;
-          width: 100%;
-          height: 0;
-          padding-bottom: ${square ? '100%' : '150%'};
-        }
-        .character-container-image {
-          position: absolute;
-          top: 0;
-          left: 0;
+      <style jsx global>{`
+        .character-canvas {
           width: 100%;
           height: 100%;
+          object-fit: contain;
         }
-        .character-container-image__loading::after {
-          content: '';
-          height: 100%;
-          vertical-align: middle;
-          display: inline-block;
-        }
-        .character-container-image__loading::before {
-          content: '';
-          width: 50px;
-          height: 50px;
-          border: 4px solid #999;
-          border-left-color: transparent;
+        .loading-spinner {
+          width: 30px;
+          height: 30px;
+          border: 3px solid #f3f3f3;
+          border-top: 3px solid #3498db;
           border-radius: 50%;
-          animation: loading linear infinite 1s;
-          display: inline-block;
-          vertical-align: middle;
-          margin-left: auto;
-          margin-right: auto;
+          animation: spin 1s linear infinite;
         }
-        @keyframes loading {
-          100% {
-            transform: rotate(360deg);
-          }
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
         }
       `}</style>
     </div>

@@ -5,7 +5,7 @@ import { Card } from 'antd'
 import EmotionTab from './emotion'
 
 /* helper */
-import { withTranslation } from '@i18n'
+import { withTranslation } from 'next-i18next'
 import { assoc, evolve } from 'ramda'
 
 const PreviewTabs = [
@@ -60,8 +60,10 @@ function Preview({ t }) {
   )
 }
 
-Preview.getInitialProps = async () => ({
-  namespacesRequired: ['index'],
+export const getStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale, ['index'])),
+  },
 })
 
 export default withTranslation('index')(Preview)

@@ -14,7 +14,7 @@ import {
 } from '@store/character'
 import copyTextToClipboard from '@utils/copy-to-clipboard'
 import getShareUrl from '@utils/get-share-url'
-import { withTranslation } from '@i18n'
+import { withTranslation } from 'next-i18next'
 import styles from '@styles/character-card.module.css'
 
 const CharacterActions = ({ characterData, t }) => {
@@ -95,8 +95,10 @@ const CharacterActions = ({ characterData, t }) => {
   )
 }
 
-CharacterActions.getInitialProps = async () => ({
-  namespacesRequired: ['index'],
+export const getStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale, ['index'])),
+  },
 })
 
 export default withTranslation('index')(CharacterActions) 

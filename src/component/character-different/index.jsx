@@ -15,7 +15,7 @@ import Scale from './scale'
 import useChangedCharacter from '@hooks/use-changed-character'
 
 /* i18n */
-import { withTranslation } from '@i18n'
+import { withTranslation } from 'next-i18next'
 
 /* utils */
 import getCharacterUpdateData from '@utils/get-character-update-data'
@@ -183,8 +183,10 @@ const CharacterDifferent = ({ t }) => {
   )
 }
 
-CharacterDifferent.getInitialProps = async () => ({
-  namespacesRequired: ['index'],
+export const getStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale, ['index'])),
+  },
 })
 
 export default withTranslation('index')(CharacterDifferent)

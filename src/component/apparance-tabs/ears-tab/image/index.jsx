@@ -3,7 +3,7 @@ import { useStore } from '@store'
 import { UPDATE_CHARACTER } from '@store/meta'
 import { APPEND_HISTORY } from '@store/history'
 import { F } from 'ramda'
-import { withTranslation } from '@i18n'
+import { withTranslation } from 'next-i18next'
 
 import ImageItem from '../../image-item'
 
@@ -43,8 +43,10 @@ const Image = ({ columnIndex, rowIndex, style, data, t }) => {
   )
 }
 
-Image.getInitialProps = async () => ({
-  namespacesRequired: ['index'],
+export const getStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale, ['index'])),
+  },
 })
 
 export default withTranslation('index')(Image)

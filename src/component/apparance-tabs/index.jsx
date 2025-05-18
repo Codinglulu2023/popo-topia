@@ -30,7 +30,7 @@ import TabResizer from './tab-resizer'
 import LanguageToRegion from '@mapping/language-to-region'
 
 /* helper */
-import { withTranslation } from '@i18n'
+import { withTranslation } from 'next-i18next'
 import { assoc, evolve } from 'ramda'
 
 const ApparanceTabMapping = [
@@ -146,8 +146,10 @@ function ApparanceTabs({ t, i18n }) {
   )
 }
 
-ApparanceTabs.getInitialProps = async () => ({
-  namespacesRequired: ['index'],
+export const getStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale, ['index'])),
+  },
 })
 
 export default withTranslation('index')(memo(ApparanceTabs))

@@ -1,69 +1,127 @@
-export const colorRemover = (str) => {
-  const replaced = str.replace(
-    /\(.*\)|黑色|青色|紅色|綠色|黃色|藍色|紫色|粉色|Black|Blue|Red|Green|Hazel|Sapphire|Violet|Amethyst|White/g,
-    ''
-  )
-  return (replaced === str ? str : replaced).trim()
-}
+export const colorRemover = (str) =>
+  str
+    .replace(
+      /Black|Red|Orange|Yellow|Green|Blue|Purple|Brown|黑色|紅色|橘色|黃色|綠色|藍色|紫色|褐色|(|)/g,
+      ''
+    )
+    .trim()
 
 /**
  * formatFaceId
  * @description format face id to generic face id
  * @param {number|string} id - face id
- * @return {number}
+ * @return {number|null}
  * @example
- *  formatFaceId(40100) // -> 4000
- *  formatFaceId(52301) // -> 5201
+ *  formatFaceId(20000) // -> 2000
+ *  formatFaceId(24503) // -> 2450
  */
-export const formatFaceId = (id) =>
-  +id.toString().replace(/([0-9][0-9])([0-9])([0-9][0-9])/, '$1$3')
+export const formatFaceId = (id) => {
+  if (!id) return null;
+  try {
+    const numId = +id;
+    if (isNaN(numId)) {
+      console.warn('formatFaceId: Invalid id format', id);
+      return null;
+    }
+    return Math.floor(numId / 10);
+  } catch (error) {
+    console.warn('formatFaceId: Error processing id', id, error);
+    return null;
+  }
+}
 
 /**
  * changeFaceColorId
  * @description change face id to other color
  * @param {number|string} id - face id
  * @param {number|string} changeColorId - color id
- * @return {number}
+ * @return {number|null}
  * @example
- *  formatFaceId(40100, 2) // -> 40200
- *  formatFaceId(52301, 4) // -> 52401
+ *  changeFaceColorId(20000, 2) // -> 20002
+ *  changeFaceColorId(24503, 4) // -> 24504
  */
-export const changeFaceColorId = (id, changeColorId) =>
-  +id
-    .toString()
-    .replace(/([0-9][0-9])([0-9])([0-9][0-9])/, `$1${changeColorId}$3`)
+export const changeFaceColorId = (id, changeColorId) => {
+  const baseId = formatFaceId(id);
+  if (baseId === null) return null;
+  
+  try {
+    const colorId = +changeColorId;
+    if (isNaN(colorId) || colorId < 0 || colorId > 9) {
+      console.warn('changeFaceColorId: Invalid color id range', changeColorId);
+      return null;
+    }
+    return baseId * 10 + colorId;
+  } catch (error) {
+    console.warn('changeFaceColorId: Error processing color id', changeColorId, error);
+    return null;
+  }
+}
 
 /**
  * getFaceColorId
- * @description ge face color id
+ * @description get face color id
  * @param {number|string} id - face id
- * @return {number}
+ * @return {number|null}
  * @example
- *  formatFaceId(40100) // -> 1
- *  formatFaceId(52301) // -> 3
+ *  getFaceColorId(20000) // -> 0
+ *  getFaceColorId(24503) // -> 3
  */
-export const getFaceColorId = (id) =>
-  id && +id.toString().split('').splice(2, 1)
+export const getFaceColorId = (id) => {
+  if (!id) return null;
+  try {
+    const numId = +id;
+    if (isNaN(numId)) {
+      console.warn('getFaceColorId: Invalid id format', id);
+      return null;
+    }
+    const colorId = numId % 10;
+    if (colorId < 0 || colorId > 9) {
+      console.warn('getFaceColorId: Invalid color id range', colorId);
+      return null;
+    }
+    return colorId;
+  } catch (error) {
+    console.warn('getFaceColorId: Error processing id', id, error);
+    return null;
+  }
+}
 
 /**
  * groupFace
- * @description Group face list
- * @param {Array<Face>} faces
+ * @description Group face list by their base id and collect color variants
+ * @param {Array<Object>} faces - Array of face objects
+ * @return {Object} Grouped face objects by base id
  */
 const groupFace = function groupFace(faces) {
-  return faces.reduce((allFaces, face) => {
-    const id = face.id + ''
-    const splitedId = id.split('')
-    const colorType = splitedId.splice(2, 1)
-    const groupId = splitedId.join('')
-    if (!allFaces[groupId])
-      allFaces[groupId] = {
-        id: groupId,
-        colors: {},
-        name: colorRemover(face.name),
+  if (!Array.isArray(faces)) {
+    console.warn('groupFace: Input must be an array')
+    return {}
+  }
+
+  return faces.reduce((allFace, currentFace) => {
+    if (!currentFace || !currentFace.id || !currentFace.name) {
+      console.warn('groupFace: Invalid face object', currentFace)
+      return allFace
+    }
+
+    try {
+      const groupId = formatFaceId(currentFace.id)
+      const colorType = getFaceColorId(currentFace.id)
+
+      if (!allFace[groupId]) {
+        allFace[groupId] = {
+          id: groupId,
+          colors: {},
+          name: colorRemover(currentFace.name),
+        }
       }
-    allFaces[groupId]['colors'][colorType] = face
-    return allFaces
+
+      allFace[groupId].colors[colorType] = currentFace
+      return allFace
+    } catch (error) {
+      console.warn('groupFace: Error processing face', currentFace, error)
+      return allFace
+    }
   }, {})
 }
 

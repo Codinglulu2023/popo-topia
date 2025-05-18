@@ -1,10 +1,12 @@
-import { Fragment } from 'react'
+import React, { useState } from 'react'
 import App from 'next/app'
 import Head from 'next/head'
-import { Layout, Select, BackTop } from 'antd'
-import { appWithTranslation, withTranslation, Link } from '../src/i18n'
+import Link from 'next/link'
+import { Layout, Select, FloatButton, ConfigProvider } from 'antd'
+import { appWithTranslation, withTranslation } from 'next-i18next'
+import nextI18NextConfig from '../next-i18next.config.js'
 import { Provider } from '../src/store'
-import '../styles/antd.less'
+import 'antd/dist/reset.css'
 import '../styles/globals.css'
 
 import styles from '../styles/Home.module.css'
@@ -32,43 +34,42 @@ const NextHead = withTranslation('index')(({ t, i18n: { language } }) => (
     <meta property="og:locale" content={language} />
     <meta property="og:site_name" content={t('title')} />
     <meta property="og:title" content={t('seo_title')} />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&display=swap"
-      rel="stylesheet"
-    />
-    {language === 'zh_cn' && (
-      <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC&display=swap"
-        rel="stylesheet"
-      />
-    )}
   </Head>
 ))
 
-const AppHeader = withTranslation('index')(({ t, i18n }) => (
-  <Header className={styles.header}>
-    <div className={styles['header-container']}>
-      <Link href="/">
-        <h2 style={{ marginBottom: 0, cursor: 'pointer' }}>
-          {t('title')}
-          &nbsp;
-        </h2>
-      </Link>
-      <div>
-        <Select
-          onChange={(value) =>
-            i18n.changeLanguage && i18n.changeLanguage(value)
-          }
-          defaultValue={i18n.language}
-        >
-          <Select.Option value="en">English</Select.Option>
-          <Select.Option value="zh_tw">繁體中文</Select.Option>
-          <Select.Option value="zh_cn">简体中文</Select.Option>
-        </Select>
+const AppHeader = withTranslation('index')(({ t, i18n }) => {
+  const [isChangingLang, setIsChangingLang] = useState(false);
+  
+  const handleLangChange = async (value) => {
+    setIsChangingLang(true);
+    await i18n.changeLanguage(value);
+    setIsChangingLang(false);
+  };
+
+  return (
+    <Header className={styles.header}>
+      <div className={styles['header-container']}>
+        <Link href="/">
+          <h2 style={{ marginBottom: 0, cursor: 'pointer' }}>
+            {t('title')}
+            &nbsp;
+          </h2>
+        </Link>
+        <div>
+          <Select
+            loading={isChangingLang}
+            onChange={handleLangChange}
+            defaultValue={i18n.language}
+          >
+            <Select.Option value="en">English</Select.Option>
+            <Select.Option value="zh_tw">繁體中文</Select.Option>
+            <Select.Option value="zh_cn">简体中文</Select.Option>
+          </Select>
+        </div>
       </div>
-    </div>
-  </Header>
-))
+    </Header>
+  );
+})
 
 const AppFooter = withTranslation('index')(({ t }) => (
   <Footer className={styles.footer}>
@@ -78,17 +79,25 @@ const AppFooter = withTranslation('index')(({ t }) => (
 
 function MyApp({ Component, pageProps }) {
   return (
-    <Fragment>
-      <NextHead />
-      <AppHeader />
-      <BackTop />
-      <Content className={styles.content}>
-        <Provider>
-          <Component {...pageProps} />
-        </Provider>
-      </Content>
-      <AppFooter />
-    </Fragment>
+    <>
+      <ConfigProvider
+        theme={{
+          token: {
+            colorPrimary: '#4BD6B1',
+          },
+        }}
+      >
+        <NextHead />
+        <AppHeader />
+        <FloatButton.BackTop />
+        <Content className={styles.content}>
+          <Provider>
+            <Component {...pageProps} />
+          </Provider>
+        </Content>
+        <AppFooter />
+      </ConfigProvider>
+    </>
   )
 }
 
@@ -96,4 +105,4 @@ MyApp.getInitialProps = async (appContext) => ({
   ...(await App.getInitialProps(appContext)),
 })
 
-export default appWithTranslation(MyApp)
+export default appWithTranslation(MyApp, nextI18NextConfig)
