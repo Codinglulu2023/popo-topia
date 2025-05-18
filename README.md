@@ -1,4 +1,4 @@
-# Maplesalon
+# PopoTopia
 
 Salon Simulator for Maplestory, preview all of hair cut or eyes color and all mix dye recipe
 

@@ -103,7 +103,7 @@ const applyChangesCharacter = function applyChangesCharacter(
     )
     copyCharacter.isChange = true
   }
-  // has mix dye hair
+  // has mix-dye hair
   if (
     (characterChanges.mixHairColorId &&
       characterChanges.mixHairColorId !== characterChanges.hairColorId) ||

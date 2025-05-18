@@ -43,7 +43,7 @@ const findCharacterIndexById = curry((id, characters) =>
 )
 const SaveToStorage = (state) => {
   localStorage.setItem(
-    'MAPLESALON_characters',
+    'POPOTOPIA_characters',
     JSON.stringify(state.characters)
   )
   return state

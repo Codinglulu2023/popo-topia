@@ -88,11 +88,11 @@ function Share({ t, i18n: { language } }) {
   )
   const handleSaveCharacter = () => {
     const characterList =
-      (localStorage.getItem('MAPLESALON_characters') &&
-        JSON.parse(localStorage.getItem('MAPLESALON_characters'))) ||
+      (localStorage.getItem('POPOTOPIA_characters') &&
+        JSON.parse(localStorage.getItem('POPOTOPIA_characters'))) ||
       []
     characterList.push({ ...characterData, id: new Date().getTime() })
-    localStorage.setItem('MAPLESALON_characters', JSON.stringify(characterList))
+    localStorage.setItem('POPOTOPIA_characters', JSON.stringify(characterList))
     const toHomePage = () => {
       message.destroy()
       Router.push('/')

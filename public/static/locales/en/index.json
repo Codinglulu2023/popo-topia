@@ -1,6 +1,6 @@
 {
-  "title": "Maplesalon",
-  "seo_title": "Maplesalon - Hair/Face/MixDye Simulator for Maplestory",
+  "title": "PopoTopia",
+  "seo_title": "PopoTopia - Hair/Face/MixDye Simulator for Maplestory",
 
   "seo_desc": "Salon Simulator for Maplestory, preview all of hair cut or eyes color and all mix dye recipe.",
 
@@ -12,8 +12,8 @@
   "character_apparance": "Apparance",
   "character_comparison": "Character Comparison",
   "character_list": "Character List",
-  "character_preview_all_color": "Preview All",
-  "character_preview_mix_color": "Preview Mix Dye",
+  "character_preview_all_color": "Preview Popo",
+  "character_preview_mix_color": "Preview with Mix-dye",
   "item_history": "Item History",
   "history_limit": "only show last {{count}}",
   
@@ -69,8 +69,8 @@
   "tab_emotion": "Emotion",
   "tab_hat": "Hat",
   "tab_overall": "Overall",
-  "tab_mix_dye_hair": "Mix Dye Hair",
-  "tab_mix_dye_face": "Mix Dye Face",
+  "tab_mix_dye_hair": "Mix-dye Hair",
+  "tab_mix_dye_face": "Mix-dye Face",
 
   "base_color": "Base",
   "mix_color": "Mix",
@@ -164,10 +164,6 @@
   "action_swing_t2":"Swing (T2)",
   "action_swing_t3":"Swing (T3)",
   "action_swing_tf":"Swing (TF)",
-
-  "other_tools": "Other tools",
-  "web_arcane_symbol_calculator": "Arcane Symbol Calculator",
-  "web_boss_crystal_calculator": "Boss Crystal Calculator(Optimal)",
 
   "page_not_found": "Page Not Found",
   "error_with_status": "A {{statusCode}} error occurred on server",
