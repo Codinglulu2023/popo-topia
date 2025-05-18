@@ -157,6 +157,12 @@ const MixDyeHair = ({ tabType, t }) => {
       <style jsx>{`
         .mix-text {
           text-align: center;
+          color: #4BD6B1;
+          font-size: 16px;
+          font-weight: 600;
+          margin-bottom: 12px;
+          text-shadow: 0 1px 2px rgba(75, 214, 177, 0.2);
+          letter-spacing: 0.5px;
         }
         .mix-preview {
           position: relative;
@@ -164,42 +170,51 @@ const MixDyeHair = ({ tabType, t }) => {
           margin-right: auto;
           width: 60px;
           height: 80px;
-          margin-top: 50px;
+          margin-top: 25px;
+          filter: drop-shadow(0 4px 8px rgba(75, 214, 177, 0.15));
+          animation: bounce 4s ease-in-out infinite;
+        }
+        @keyframes bounce {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-4px); }
         }
         .mix-preview-image {
           position: absolute;
           width: 100%;
         }
         .select-item-block {
-          width: 100%;
-          padding-bottom: 100%;
-        }
-        .select-item-checkbox {
-          display: none;
-        }
-        .select-item-checkbox:checked + .select-item-block:before {
-          border-bottom-color: #fff;
-          border-right-color: #fff;
-        }
-        .select-item-block {
           display: block;
           width: 100%;
           padding-bottom: 100%;
           position: relative;
-        }
-        .select-item-block:before {
-          content: '';
-          position: absolute;
-          top: 50%;
-          left: 53%;
-          transform: translate(-60%, -60%) rotate(45deg);
-          width: 30%;
-          height: 50%;
+          border-radius: 12px;
+          transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
           border: 2px solid transparent;
+          box-shadow: 
+            0 2px 8px rgba(0, 0, 0, 0.05),
+            inset 0 2px 4px rgba(255, 255, 255, 0.2);
+        }
+        .select-item-checkbox {
+          display: none;
+        }
+        .select-item-checkbox:checked + .select-item-block {
+          transform: scale(0.92);
+          border: 2px solid #4BD6B1;
+          box-shadow: 
+            0 0 12px rgba(75, 214, 177, 0.3),
+            inset 0 2px 4px rgba(255, 255, 255, 0.4);
+        }
+        .select-item-block:hover {
+          transform: scale(1.15) translateY(-2px) rotate(-5deg);
+          box-shadow: 
+            0 6px 16px rgba(75, 214, 177, 0.2),
+            inset 0 2px 4px rgba(255, 255, 255, 0.4);
         }
         .select-item-block__none {
-          filter: contrast(0.5);
+          filter: contrast(0.7) opacity(0.5);
           cursor: not-allowed;
+          transform: none !important;
+          animation: none !important;
         }
       `}</style>
     </Row>

@@ -77,12 +77,12 @@ const reducer = reducerCreator(initialState, {
   [CHARACTER_APPEND]: (state, payload) =>
     pipe(
       evolve({
-        characters: concat(
-          __,
-          (Array.isArray(payload) ? payload : [payload]).map((c, index) =>
+        characters: characters => [
+          ...(Array.isArray(payload) ? payload : [payload]).map((c, index) =>
             assoc('id', state.lastId + 1 + index, c)
-          )
-        ),
+          ),
+          ...characters
+        ],
         lastId: add((Array.isArray(payload) ? payload : [payload]).length),
       }),
       SaveToStorage

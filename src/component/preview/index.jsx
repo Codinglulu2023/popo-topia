@@ -50,7 +50,7 @@ function Preview({ t }) {
       </Card>
       <style jsx global>{`
         .table-column__active {
-          background-color: #dee4fc !important;
+          background-color: #ffd4e9 !important;
         }
         .preview-section {
           margin-top: 16px;

@@ -5,7 +5,7 @@
       "@components/*": ["src/component/*"],
       "@utils/*": ["src/util/*"],
       "@mapping/*": ["src/mapping/*"],
-      "@styles/*": ["styles/*"],
+      "@styles/*": ["src/styles/*"],
       "@store/*": ["src/store/*"],
       "@hooks/*": ["src/hooks/*"],
       "@store": ["src/store"],

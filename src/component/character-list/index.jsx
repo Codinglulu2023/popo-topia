@@ -19,7 +19,6 @@ import {
 import { DragDropContext, Droppable } from 'react-beautiful-dnd'
 import { Input, Col } from 'antd'
 import CharacterItem from './character-item'
-import CharacterNew from './character-new'
 
 /* i18n */
 import { withTranslation } from '@i18n'
@@ -99,7 +98,6 @@ const CharacterList = ({ t }) => {
                     />
                   ))}
                 {dropProvided.placeholder}
-                <CharacterNew />
               </div>
             )}
           </Droppable>

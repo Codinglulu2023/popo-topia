@@ -168,6 +168,9 @@ const MixDyeFace = ({ t }) => {
       <style jsx>{`
         .mix-text {
           text-align: center;
+          color: #ff7eb6;
+          font-size: 14px;
+          margin-bottom: 8px;
         }
         .mix-preview {
           position: relative;
@@ -175,41 +178,35 @@ const MixDyeFace = ({ t }) => {
           margin-right: auto;
           width: 60px;
           height: 80px;
-          margin-top: 50px;
+          margin-top: 30px;
         }
         .mix-preview-image {
           position: absolute;
           width: 100%;
         }
         .select-item-block {
-          width: 100%;
-          padding-bottom: 100%;
-        }
-        .select-item-checkbox {
-          display: none;
-        }
-        .select-item-checkbox:checked + .select-item-block:before {
-          border-bottom-color: #fff;
-          border-right-color: #fff;
-        }
-        .select-item-block {
           display: block;
           width: 100%;
           padding-bottom: 100%;
           position: relative;
-        }
-        .select-item-block:before {
-          content: '';
-          position: absolute;
-          top: 50%;
-          left: 53%;
-          transform: translate(-60%, -60%) rotate(45deg);
-          width: 30%;
-          height: 50%;
+          border-radius: 8px;
+          transition: all 0.2s ease;
           border: 2px solid transparent;
+        }
+        .select-item-checkbox {
+          display: none;
+        }
+        .select-item-checkbox:checked + .select-item-block {
+          transform: scale(0.9);
+          border: 2px solid #ff7eb6;
+        }
+        .select-item-block:hover {
+          transform: scale(1.1);
+          box-shadow: 0 2px 8px rgba(255, 126, 182, 0.2);
         }
         .select-item-block__none {
           filter: contrast(0.5);
+          opacity: 0.5;
           cursor: not-allowed;
         }
       `}</style>

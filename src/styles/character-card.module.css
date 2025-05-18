@@ -1,0 +1,93 @@
+.character-card {
+  position: relative;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 8px;
+  transition: all 0.3s ease;
+  width: 120px;
+  height: 120px;
+  margin: 0 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.character-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transform: translateY(-2px);
+}
+
+.character-card.selected {
+  border: 2px solid #1890ff;
+  padding: 6px;
+}
+
+/* Container for the character image */
+.character-card :global(.character-container) {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 4px;
+  flex: none;
+}
+
+/* Canvas positioning */
+.character-card :global(.character-container-image) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.character-name {
+  font-size: 12px;
+  color: #333;
+  margin: 2px 0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: none;
+  min-height: 17px;
+}
+
+.character-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  justify-content: center;
+  padding-top: 2px;
+  border-top: 1px solid #eee;
+  flex: none;
+  min-height: 22px;
+}
+
+.action-button {
+  padding: 3px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.action-button:hover {
+  background: #f0f0f0;
+  color: #1890ff;
+}
+
+.action-button.danger:hover {
+  color: #ff4d4f;
+}
+
+.action-button-icon {
+  font-size: 14px;
+} 

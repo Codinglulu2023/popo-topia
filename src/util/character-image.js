@@ -32,19 +32,7 @@ const characterImage = function characterImage(
 
       return itemEntry
     })
-  let itemEntriesPayload = JSON.stringify([
-    ...itemEntries,
-    // {
-    //   itemId: Number(character.skin),
-    //   region: dataInformation.region,
-    //   version: dataInformation.version,
-    // },
-    // {
-    //   itemId: Number(character.skin) + 10000,
-    //   region: dataInformation.region,
-    //   version: dataInformation.version,
-    // },
-  ])
+  let itemEntriesPayload = JSON.stringify([...itemEntries])
   itemEntriesPayload = encodeURIComponent(
     itemEntriesPayload.substr(1, itemEntriesPayload.length - 2)
   )
@@ -54,11 +42,7 @@ const characterImage = function characterImage(
   }/${
     character.animating ? 'animated' : character.frame || '0'
   }?showears=${!!character.mercEars}&showLefEars=${!!character.illiumEars}&showHighLefEars=${!!character.highFloraEars}&resize=1&name=&flipX=${!!character.flipX}&renderMode=${
-    dataInformation.square
-      ? 0
-      : includes(character.action, ['ladder', 'rope'])
-      ? '2'
-      : '1'
+    includes(character.action, ['ladder', 'rope']) ? '2' : '1'
   }`
 }
 

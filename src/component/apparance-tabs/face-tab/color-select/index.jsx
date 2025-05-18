@@ -89,38 +89,62 @@ const ColorSelect = () => {
         .select {
           display: flex;
           margin: 0;
-          margin-top: 8px;
-          padding: 0;
+          margin-top: 4px;
+          padding: 8px;
           list-style: none;
+          background: linear-gradient(135deg, rgba(75, 214, 177, 0.1), rgba(255, 198, 88, 0.1));
+          border-radius: 16px;
+          gap: 6px;
+          box-shadow: 
+            0 4px 12px rgba(75, 214, 177, 0.08),
+            inset 0 -2px 6px rgba(255, 198, 88, 0.1);
         }
         .select-item {
           flex: 1;
+          max-width: 36px;
+          transform: translateY(0);
+          animation: float 3s ease-in-out infinite;
+        }
+        .select-item:nth-child(odd) {
+          animation-delay: 1.5s;
+        }
+        @keyframes float {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-2px); }
         }
         .select-item-checkbox {
           display: none;
         }
-        .select-item-checkbox:checked + .select-item-block:before {
-          border-bottom-color: #fff;
-          border-right-color: #fff;
+        .select-item-checkbox:checked + .select-item-block {
+          transform: scale(0.92);
+          border: 2px solid #4BD6B1;
+          box-shadow: 
+            0 0 12px rgba(75, 214, 177, 0.3),
+            inset 0 2px 4px rgba(255, 255, 255, 0.4);
         }
         .select-item-block {
           display: block;
           width: 100%;
           padding-bottom: 100%;
           position: relative;
-        }
-        .select-item-block:before {
-          content: '';
-          position: absolute;
-          top: 50%;
-          left: 53%;
-          transform: translate(-60%, -60%) rotate(45deg);
-          width: 30%;
-          height: 50%;
+          border-radius: 12px;
+          transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
           border: 2px solid transparent;
+          box-shadow: 
+            0 2px 8px rgba(0, 0, 0, 0.05),
+            inset 0 2px 4px rgba(255, 255, 255, 0.2);
+        }
+        .select-item-block:hover {
+          transform: scale(1.15) translateY(-2px) rotate(-5deg);
+          box-shadow: 
+            0 6px 16px rgba(75, 214, 177, 0.2),
+            inset 0 2px 4px rgba(255, 255, 255, 0.4);
         }
         .select-item-block__none {
-          filter: contrast(0.5);
+          filter: contrast(0.7) opacity(0.5);
+          cursor: not-allowed;
+          transform: none !important;
+          animation: none !important;
         }
       `}</style>
     </ul>

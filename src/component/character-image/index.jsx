@@ -19,22 +19,40 @@ const notEmpty = (str) => str !== '' && str !== undefined
 const renderCharacter = (
   canvas,
   images,
-  { frame = 0, mixedCharacter, hairOpacity, faceOpacity, resize = 0.8 }
+  { frame = 0, mixedCharacter, hairOpacity, faceOpacity, resize = 0.8, square = false }
 ) => {
   images.forEach(({ image, frames }, index) => {
     const ctx = canvas.getContext('2d')
-    const imageRatio = image.height / image.width
     const _image = frames ? frames[frame].image : image
+    const imageRatio = _image.height / _image.width
     let renderHeight, renderWidth
-    if (resize.toString().includes('origin')) {
-      const [, ratio = 1] = resize.split('-')
-      const dpr = window.devicePixelRatio || 1
-      renderHeight = image.height * +ratio * dpr
-      renderWidth = image.width * +ratio * dpr
+
+    // Calculate dimensions to fit in square while maintaining aspect ratio
+    if (square) {
+      const maxDimension = Math.min(canvas.width, canvas.height) * 0.9
+      if (imageRatio > 1) {
+        renderHeight = maxDimension
+        renderWidth = maxDimension / imageRatio
+      } else {
+        renderWidth = maxDimension
+        renderHeight = maxDimension * imageRatio
+      }
     } else {
-      renderWidth = (canvas.height / imageRatio) * resize
-      renderHeight = canvas.height * resize
+      if (resize.toString().includes('origin')) {
+        const [, ratio = 1] = resize.split('-')
+        const dpr = window.devicePixelRatio || 1
+        renderHeight = image.height * +ratio * dpr
+        renderWidth = image.width * +ratio * dpr
+      } else {
+        renderWidth = (canvas.height / imageRatio) * resize
+        renderHeight = canvas.height * resize
+      }
     }
+
+    // Center the image
+    const x = (canvas.width - renderWidth) / 2
+    const y = (canvas.height - renderHeight) / 2
+
     ctx.save()
     ctx.globalAlpha =
       index === 1
@@ -44,15 +62,8 @@ const renderCharacter = (
         : index === 2
         ? faceOpacity
         : 1
-    ctx.drawImage(
-      _image,
-      /* position */
-      (canvas.width - renderWidth) / 2,
-      (canvas.height - renderHeight) / 2,
-      /* inside size */
-      renderWidth,
-      renderHeight
-    )
+    
+    ctx.drawImage(_image, x, y, renderWidth, renderHeight)
     ctx.restore()
   })
 }
@@ -64,12 +75,22 @@ const useCanvas = (square) => {
     if (canvas) {
       const dpr = window.devicePixelRatio || 1
       const rect = canvas.getBoundingClientRect()
-      const minWidth = 100
-      const minHeight = 150
-      canvas.width = Math.max(rect.width, minWidth) * dpr
-      canvas.height = Math.max(rect.height, minHeight) * dpr
-      canvas.style.width = Math.max(rect.width, minWidth) + 'px'
-      canvas.style.height = Math.max(rect.height, minHeight) + 'px'
+      
+      if (square) {
+        // For square layouts, make the canvas exactly square
+        const size = Math.min(rect.width, rect.height)
+        canvas.width = size * dpr
+        canvas.height = size * dpr
+        canvas.style.width = size + 'px'
+        canvas.style.height = size + 'px'
+      } else {
+        const minWidth = 100
+        const minHeight = 150
+        canvas.width = Math.max(rect.width, minWidth) * dpr
+        canvas.height = Math.max(rect.height, minHeight) * dpr
+        canvas.style.width = Math.max(rect.width, minWidth) + 'px'
+        canvas.style.height = Math.max(rect.height, minHeight) + 'px'
+      }
     }
   }, [square])
   return canvasRef
@@ -170,7 +191,7 @@ const CharacterImage = ({ characterData, resize = 0.8, square }) => {
                 mixedCharacter,
                 hairOpacity,
                 faceOpacity,
-                resize,
+                resize
               })
             }
             _timer = requestAnimationFrame(renderGif)
@@ -181,7 +202,7 @@ const CharacterImage = ({ characterData, resize = 0.8, square }) => {
             mixedCharacter,
             hairOpacity,
             faceOpacity,
-            resize,
+            resize
           })
         }
       } else {
@@ -189,7 +210,6 @@ const CharacterImage = ({ characterData, resize = 0.8, square }) => {
       }
     })
     return () => {
-      // cancel previous request prevent duplicate render
       _promise.cancel && _promise.cancel()
       const cancelAnimationFrame =
         window.cancelAnimationFrame || window.mozCancelAnimationFrame
@@ -217,23 +237,15 @@ const CharacterImage = ({ characterData, resize = 0.8, square }) => {
         .character-container {
           position: relative;
           width: 100%;
-          min-width: 100px;
-          min-height: 150px;
+          height: 0;
           padding-bottom: ${square ? '100%' : '150%'};
         }
         .character-container-image {
-          background-repeat: no-repeat;
           position: absolute;
           top: 0;
           left: 0;
-          background-size: auto 80%;
-          background-position: center center;
-          display: block;
           width: 100%;
           height: 100%;
-          min-width: 100px;
-          min-height: 150px;
-          text-align: center;
         }
         .character-container-image__loading::after {
           content: '';

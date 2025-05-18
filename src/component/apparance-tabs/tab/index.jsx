@@ -34,12 +34,12 @@ const Tab = ({ tabs, activeKey, onTabClick }) => (
         justify-content: center;
         align-items: center;
         font-size: 20px;
-        color: #98a2da;
+        color: #ffa6d1;
         cursor: pointer;
       }
       .tab__active {
         color: #fff;
-        background-color: #6373ca;
+        background-color: #ff7eb6;
       }
     `}</style>
   </Row>
