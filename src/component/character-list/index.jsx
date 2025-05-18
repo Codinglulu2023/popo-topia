@@ -35,8 +35,8 @@ const CharacterList = ({ t }) => {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const storageCharacters =
-        localStorage.getItem('MAPLESALON_characters') &&
-        JSON.parse(localStorage.getItem('MAPLESALON_characters'))
+        localStorage.getItem('POPOTOPIA_characters') &&
+        JSON.parse(localStorage.getItem('POPOTOPIA_characters'))
 
       !characters.length &&
         dispatch({

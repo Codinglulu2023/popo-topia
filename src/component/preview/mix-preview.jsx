@@ -21,12 +21,14 @@ const PreviewTabMapping = PreviewTabs.reduce(
 
 function Preview({ t }) {
   const [previewTab, changePreviewTab] = useState(PreviewTabs[0].key)
+
   return (
     <Card
       title={t('character_preview_mix_color')}
       bordered={false}
       tabList={PreviewTabs.map(evolve({ tab: t }))}
       onTabChange={changePreviewTab}
+      style={{ display: 'none' }}
     >
       {PreviewTabMapping[previewTab].Component}
     </Card>

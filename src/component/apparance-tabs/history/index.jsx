@@ -24,8 +24,8 @@ const HatTab = () => {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const storageHistory =
-        localStorage.getItem('MAPLESALON_history') &&
-        JSON.parse(localStorage.getItem('MAPLESALON_history'))
+        localStorage.getItem('POPOTOPIA_history') &&
+        JSON.parse(localStorage.getItem('POPOTOPIA_history'))
       dispatch({
         type: INITIAL_HISTORY,
         payload: storageHistory || [],

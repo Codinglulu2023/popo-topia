@@ -20,7 +20,7 @@ import { withTranslation } from '@i18n'
 import getConfig from 'next/config'
 import importCharactersFromFile from '@utils/import-characters-from-file'
 
-const { SIMULATOR_NAME, SIMULATOR_URL } = getConfig().publicRuntimeConfig
+const { SIMULATOR_NAME } = getConfig().publicRuntimeConfig
 
 const CharacterNew = ({ t }) => {
   const dispatch = useDispatch()
@@ -115,9 +115,9 @@ const CharacterNew = ({ t }) => {
               <ImportOutlined style={{ fontSize: '32px' }} />
               <span>
                 {t('import_from')}&nbsp;
-                <a href={SIMULATOR_URL} target="_blank">
+          
                   {SIMULATOR_NAME}
-                </a>
+         
                 {t('import_import')}
               </span>
             </label>

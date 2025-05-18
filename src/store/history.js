@@ -18,7 +18,7 @@ const initialState = []
 const HISTORY_LIMIT = 20
 
 const SaveToStorage = (state) => {
-  localStorage.setItem('MAPLESALON_history', JSON.stringify(state))
+  localStorage.setItem('POPOTOPIA_history', JSON.stringify(state))
   return state
 }
 

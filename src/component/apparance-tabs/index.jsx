@@ -6,7 +6,7 @@ import { INITIAL_WZ, CHANGE_REGION, UPDATE_REGION_VERSION } from '@store/meta'
 
 /* component */
 import {
-  faUser,
+  faCut,
   faGrinAlt,
   faMale,
   faEyeDropper,
@@ -34,7 +34,7 @@ import { withTranslation } from '@i18n'
 import { assoc, evolve } from 'ramda'
 
 const ApparanceTabMapping = [
-  { key: 'hair', tab: 'tab_hair', icon: faUser, Component: <HairTab /> },
+  { key: 'hair', tab: 'tab_hair', icon: faCut, Component: <HairTab /> },
   { key: 'face', tab: 'tab_face', icon: faGrinAlt, Component: <FaceTab /> },
   { key: 'skin', tab: 'tab_skin', icon: faMale, Component: <SkinTab /> },
   { key: 'ears', tab: 'tab_ears', icon: 'ears', Component: <EarsTab /> },
@@ -114,13 +114,8 @@ function ApparanceTabs({ t, i18n }) {
             }}
             extra={
               <Select value={region} onChange={handleChangeWz} name="region">
-                <Select.Option value="KMS">KMS</Select.Option>
-                <Select.Option value="KMST">KMST</Select.Option>
-                <Select.Option value="GMS">GMS</Select.Option>
-                <Select.Option value="TWMS">TWMS</Select.Option>
-                <Select.Option value="JMS">JMS</Select.Option>
-                <Select.Option value="CMS">CMS</Select.Option>
-                <Select.Option value="SEA">SEA</Select.Option>
+                <Select.Option value="GMS">English</Select.Option>
+                <Select.Option value="CMS">中文</Select.Option>
               </Select>
             }
           >
