@@ -34,10 +34,12 @@ const CharacterDifferent = ({ t }) => {
   const [property, updateProperty] = useState({
     action: 'stand1',
     animating: false,
-    scale: 'full',
+    scale: 'origin',
   })
-  const handleChangeProperty = (filed) => (value) =>
+  const handleChangeProperty = (filed) => (value) => {
+    console.log(`Property ${filed} changed to:`, value);
     updateProperty((state) => ({ ...state, [filed]: value }))
+  }
   const handleEditName = ({ target: { value } }) => {
     dispatch({
       type: UPDATE_CHARACTER,
@@ -56,14 +58,24 @@ const CharacterDifferent = ({ t }) => {
     dispatch({ type: CHARACTER_UPDATE, payload: changedCharacter })
     dispatch({ type: CHARACTER_CHANGE, payload: changedCharacter.id })
   }, [changedCharacter])
+  const resize = (() => {
+    const result = (() => {
+      if (property.scale === 'full') {
+        return isClient && window.innerWidth > 500 ? 0.6 : 0.9;
+      }
+      if (property.scale === 'origin') {
+        return 1;
+      }
+      if (property.scale.startsWith('origin-')) {
+        return parseFloat(property.scale.replace('origin-', ''));
+      }
+      return 1;
+    })();
+    console.log('Calculated resize value:', result, 'from scale:', property.scale);
+    return result;
+  })();
   const _currentCharacter = mergeRight(currentCharacter, property)
   const _changedCharacter = mergeRight(changedCharacter, property)
-  const resize =
-    property.scale === 'full'
-      ? isClient && window.innerWidth > 500
-        ? 0.6
-        : 0.9
-      : property.scale
   return (
     <Fragment>
       <Row gutter={[8, 8]}>
@@ -98,22 +110,38 @@ const CharacterDifferent = ({ t }) => {
         <Col span={24}>
           <Row>
             <Col flex="1 0 0">
-              <CharacterImage
-                characterData={_currentCharacter}
-                resize={resize}
-                square={true}
-              />
+              <div style={{ 
+                minHeight: '300px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                overflow: 'hidden'
+              }}>
+                <CharacterImage
+                  characterData={_currentCharacter}
+                  resize={resize}
+                  square={true}
+                />
+              </div>
             </Col>
             <Col className="character-display">
               <div className="changearrow">&gt;</div>
             </Col>
             <Col flex="1 0 0">
               {changedCharacter.isChange ? (
-                <CharacterImage
-                  characterData={_changedCharacter}
-                  resize={resize}
-                  square={true}
-                />
+                <div style={{ 
+                  minHeight: '300px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  overflow: 'hidden'
+                }}>
+                  <CharacterImage
+                    characterData={_changedCharacter}
+                    resize={resize}
+                    square={true}
+                  />
+                </div>
               ) : (
                 <div className="not-change">{t('not_thing_change')}</div>
               )}
@@ -121,7 +149,7 @@ const CharacterDifferent = ({ t }) => {
           </Row>
         </Col>
         <Col span={24}>
-          <Scale onChange={handleChangeProperty('scale')} />
+          <Scale value={property.scale} onChange={handleChangeProperty('scale')} />
         </Col>
         <Col span={24}>
           <Row>

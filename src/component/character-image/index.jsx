@@ -38,15 +38,19 @@ const renderCharacter = (
         renderHeight = maxDimension * imageRatio
       }
     } else {
-      if (resize.toString().includes('origin')) {
-        const [, ratio = 1] = resize.split('-')
-        const dpr = window.devicePixelRatio || 1
-        renderHeight = image.height * +ratio * dpr
-        renderWidth = image.width * +ratio * dpr
-      } else {
-        renderWidth = (canvas.height / imageRatio) * resize
-        renderHeight = canvas.height * resize
-      }
+      const dpr = window.devicePixelRatio || 1
+      const baseWidth = _image.width * dpr
+      const baseHeight = _image.height * dpr
+      renderWidth = baseWidth * resize
+      renderHeight = baseHeight * resize
+      console.log('Rendering character with dimensions:', {
+        baseWidth,
+        baseHeight,
+        renderWidth,
+        renderHeight,
+        resize,
+        dpr
+      });
     }
 
     // Center the image
@@ -84,8 +88,8 @@ const useCanvas = (square) => {
         canvas.style.width = size + 'px'
         canvas.style.height = size + 'px'
       } else {
-        const minWidth = 100
-        const minHeight = 150
+        const minWidth = 200
+        const minHeight = 300
         canvas.width = Math.max(rect.width, minWidth) * dpr
         canvas.height = Math.max(rect.height, minHeight) * dpr
         canvas.style.width = Math.max(rect.width, minWidth) + 'px'
@@ -117,12 +121,12 @@ const CharacterImage = ({ characterData, resize = 0.8, square }) => {
     const calculateDimensions = () => {
       const dpr = window.devicePixelRatio || 1
       if (square) {
-        const size = 100 * dpr
+        const size = 200 * dpr
         setDimensions({ width: size, height: size })
       } else {
         setDimensions({
-          width: 100 * dpr,
-          height: 150 * dpr
+          width: 200 * dpr,
+          height: 300 * dpr
         })
       }
     }
@@ -151,6 +155,7 @@ const CharacterImage = ({ characterData, resize = 0.8, square }) => {
     const dataInformation = {
       ...regionData,
       square,
+      resize
     }
     if (
       hasCharacter &&
@@ -204,7 +209,7 @@ const CharacterImage = ({ characterData, resize = 0.8, square }) => {
       hairOpacity,
       faceOpacity,
     }
-  }, [characterData, square])
+  }, [characterData, square, resize])
 
   useEffect(() => {
     if (!isClient || !canvasRef.current) return
@@ -271,14 +276,14 @@ const CharacterImage = ({ characterData, resize = 0.8, square }) => {
       cancelAnimationFrame(_timer)
       if (_promise.cancel) _promise.cancel()
     }
-  }, [isClient, character, mixedCharacter, mixedFaceCharacter, resize, square])
+  }, [isClient, character, mixedCharacter, mixedFaceCharacter, resize, square, hairOpacity, faceOpacity])
 
   if (!isClient) {
     return (
       <div 
         style={{ 
-          width: square ? '100px' : '100px', 
-          height: square ? '100px' : '150px',
+          width: square ? '200px' : '200px', 
+          height: square ? '200px' : '300px',
           background: '#f0f0f0'
         }} 
       />
@@ -286,7 +291,13 @@ const CharacterImage = ({ characterData, resize = 0.8, square }) => {
   }
 
   return (
-    <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <div style={{ 
+      position: 'relative', 
+      width: '100%', 
+      height: '100%',
+      transform: `scale(${resize})`,
+      transformOrigin: 'center center'
+    }}>
       <Canvas
         width={dimensions.width}
         height={dimensions.height}

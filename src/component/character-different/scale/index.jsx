@@ -20,7 +20,9 @@ const Scale = ({ value, onChange }) => {
   }
 
   const handleChange = (sliderValue) => {
-    onChange(fromSliderValue(sliderValue))
+    const result = fromSliderValue(sliderValue);
+    console.log('Scale slider changed:', { sliderValue, result });
+    onChange(result);
   }
 
   return (

@@ -41,7 +41,7 @@ const characterImage = function characterImage(
     character.action || 'stand1'
   }/${
     character.animating ? 'animated' : character.frame || '0'
-  }?showears=${!!character.mercEars}&showLefEars=${!!character.illiumEars}&showHighLefEars=${!!character.highFloraEars}&resize=1&name=&flipX=${!!character.flipX}&renderMode=${
+  }?showears=${!!character.mercEars}&showLefEars=${!!character.illiumEars}&showHighLefEars=${!!character.highFloraEars}&resize=${dataInformation.resize || 1}&name=&flipX=${!!character.flipX}&renderMode=${
     includes(character.action, ['ladder', 'rope']) ? '2' : '1'
   }`
 }
