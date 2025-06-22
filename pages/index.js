@@ -24,7 +24,7 @@ const DefaultCharacter = dynamic(() => import('@components/character-list/charac
 })
 
 /* store */
-import { useDispatch } from '@store'
+import { useDispatch, useStore } from '@store'
 import { CHARACTER_APPEND } from '@store/character'
 
 /* utils */
@@ -36,6 +36,7 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 
 function Home({ t }) {
   const dispatch = useDispatch()
+  const [currentCharacter] = useStore('character.current', {})
   const [selectCharacter, setSelectCharacter] = useState(null)
   const [modalVisible, setModalVisible] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
@@ -91,6 +92,9 @@ function Home({ t }) {
     return <div>Loading...</div>
   }
 
+  // Check if a character is selected (has an id property)
+  const isCharacterSelected = currentCharacter && currentCharacter.id
+
   return (
     <Row gutter={[16, 16]}>
       <Col span={24} lg={12} xl={12}>
@@ -107,12 +111,14 @@ function Home({ t }) {
         >
           <CharacterList />
         </Card>
-        <Card
-          title={t('character_comparison')}
-          bordered={false}
-        >
-          <CharacterDifferent />
-        </Card>
+        {isCharacterSelected && (
+          <Card
+            title={t('character_comparison')}
+            bordered={false}
+          >
+            <CharacterDifferent />
+          </Card>
+        )}
       </Col>
       <Col span={24} lg={12} xl={12}>
         <ApparanceTabs />
