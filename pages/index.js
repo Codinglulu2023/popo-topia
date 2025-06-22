@@ -36,10 +36,10 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 
 function Home({ t }) {
   const dispatch = useDispatch()
-  const [isClient, setIsClient] = useState(false)
-  const [modalVisible, setModalVisible] = useState(false)
   const [selectCharacter, setSelectCharacter] = useState(null)
+  const [modalVisible, setModalVisible] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const [isClient, setIsClient] = useState(false)
 
   useEffect(() => {
     setIsClient(true)
@@ -88,21 +88,12 @@ function Home({ t }) {
   )
 
   if (!isClient) {
-    return <div>Loading...</div> // 服务端渲染时的占位符
+    return <div>Loading...</div>
   }
 
   return (
     <Row gutter={[16, 16]}>
-      <Col span={24} lg={12} xl={8}>
-        <ApparanceTabs />
-      </Col>
-      <Col span={24} lg={12} xl={16}>
-        <Card
-          title={t('character_comparison')}
-          bordered={false}
-        >
-          <CharacterDifferent />
-        </Card>
+      <Col span={24} lg={12} xl={12}>
         <Card 
           title={
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -116,6 +107,15 @@ function Home({ t }) {
         >
           <CharacterList />
         </Card>
+        <Card
+          title={t('character_comparison')}
+          bordered={false}
+        >
+          <CharacterDifferent />
+        </Card>
+      </Col>
+      <Col span={24} lg={12} xl={12}>
+        <ApparanceTabs />
       </Col>
       <Col span={24}>
         <Preview />

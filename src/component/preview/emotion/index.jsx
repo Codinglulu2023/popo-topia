@@ -36,8 +36,8 @@ const EmotionPreview = ({ t }) => {
               />
             )}
           </div>
-          <div style={{ display: 'inline-block', width: '100px', minHeight: '150px' }}>
-            <CharacterImage characterData={characterData} />
+          <div style={{ display: 'inline-block', width: '150px', minHeight: '150px' }}>
+            <CharacterImage characterData={characterData} resize={1.5}/>
           </div>
         </Col>
       )
