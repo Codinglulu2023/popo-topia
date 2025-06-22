@@ -1,13 +1,20 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import App from 'next/app'
 import Head from 'next/head'
 import Link from 'next/link'
 import { Layout, Select, FloatButton, ConfigProvider } from 'antd'
-import { appWithTranslation, withTranslation } from 'next-i18next'
+import {
+  appWithTranslation,
+  withTranslation,
+  useTranslation,
+} from 'next-i18next'
 import nextI18NextConfig from '../next-i18next.config.js'
-import { Provider } from '../src/store'
+import { Provider, useDispatch, useStore } from '../src/store'
+import { CHANGE_REGION, INITIAL_WZ } from '../src/store/meta'
+import LanguageToRegion from '../src/mapping/language-to-region'
 import 'antd/dist/reset.css'
 import '../styles/globals.css'
+import { APIGetWz } from '../src/api'
 
 import styles from '../styles/Home.module.css'
 
@@ -38,13 +45,25 @@ const NextHead = withTranslation('index')(({ t, i18n: { language } }) => (
 ))
 
 const AppHeader = withTranslation('index')(({ t, i18n }) => {
-  const [isChangingLang, setIsChangingLang] = useState(false);
-  
+  const [isChangingLang, setIsChangingLang] = useState(false)
+  const dispatch = useDispatch()
+  const [wz] = useStore('meta.wz', {})
+
   const handleLangChange = async (value) => {
-    setIsChangingLang(true);
-    await i18n.changeLanguage(value);
-    setIsChangingLang(false);
-  };
+    setIsChangingLang(true)
+    await i18n.changeLanguage(value)
+    setIsChangingLang(false)
+  }
+
+  useEffect(() => {
+    const newRegion = LanguageToRegion[i18n.language]
+    if (newRegion && wz && Object.keys(wz).length > 0) {
+      dispatch({
+        type: CHANGE_REGION,
+        payload: newRegion,
+      })
+    }
+  }, [i18n.language, dispatch, wz])
 
   return (
     <Header className={styles.header}>
@@ -67,7 +86,7 @@ const AppHeader = withTranslation('index')(({ t, i18n }) => {
         </div>
       </div>
     </Header>
-  );
+  )
 })
 
 const AppFooter = withTranslation('index')(({ t }) => (
@@ -76,26 +95,52 @@ const AppFooter = withTranslation('index')(({ t }) => (
   </Footer>
 ))
 
+const WzInitializer = () => {
+  const { i18n } = useTranslation()
+  const dispatch = useDispatch()
+  const [wz] = useStore('meta.wz', {})
+
+  useEffect(() => {
+    if (wz && Object.keys(wz).length > 0) {
+      return
+    }
+    APIGetWz().then((data) => {
+      dispatch({ type: INITIAL_WZ, payload: data })
+      const savedRegion = localStorage.getItem('region')
+      const initialRegion =
+        savedRegion && data[savedRegion]
+          ? data[savedRegion]
+          : data[LanguageToRegion[i18n.language] || 'GMS']
+      if (initialRegion) {
+        dispatch({ type: CHANGE_REGION, payload: initialRegion })
+      }
+    })
+  }, [i18n, dispatch, wz])
+
+  return null
+}
+
 function MyApp({ Component, pageProps }) {
   return (
     <>
-      <ConfigProvider
-        theme={{
-          token: {
-            colorPrimary: '#4BD6B1',
-          },
-        }}
-      >
-        <NextHead />
-        <AppHeader />
-        <FloatButton.BackTop />
-        <Content className={styles.content}>
-          <Provider>
+      <Provider>
+        <WzInitializer />
+        <ConfigProvider
+          theme={{
+            token: {
+              colorPrimary: '#4BD6B1',
+            },
+          }}
+        >
+          <NextHead />
+          <AppHeader />
+          <FloatButton.BackTop />
+          <Content className={styles.content}>
             <Component {...pageProps} />
-          </Provider>
-        </Content>
-        <AppFooter />
-      </ConfigProvider>
+          </Content>
+          <AppFooter />
+        </ConfigProvider>
+      </Provider>
     </>
   )
 }

@@ -79,7 +79,7 @@ const CharacterDifferent = ({ t }) => {
   return (
     <Fragment>
       <Row gutter={[8, 8]}>
-        <Col xs={24} md={12} xl={15}>
+        <Col xs={24} md={12} xl={12}>
           <Tooltip title={t('edit_character_name')} key={currentCharacter.name}>
             <Input
               placeholder={t('type_character_name')}
@@ -90,7 +90,7 @@ const CharacterDifferent = ({ t }) => {
             />
           </Tooltip>
         </Col>
-        <Col xs={12} md={6} xl={5}>
+        <Col xs={12} md={6} xl={8}>
           <Select
             style={{ width: '100%' }}
             onChange={handleChangeProperty('action')}
@@ -101,7 +101,7 @@ const CharacterDifferent = ({ t }) => {
             ))}
           </Select>
         </Col>
-        <Col xs={12} md={6} xl={4}>
+        <Col xs={12} md={6} xl={8}>
           {t('character_animation')}：
           <Switch onChange={handleChangeProperty('animating')} />
         </Col>

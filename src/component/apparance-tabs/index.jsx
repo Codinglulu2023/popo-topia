@@ -64,31 +64,8 @@ const TabMapping = ApparanceTabMapping.reduce(
   {}
 )
 
-const useInitWz = (language) => {
-  const [region, dispatch] = useStore('meta.region.region', '')
-  useEffect(() => {
-    APIGetWz().then((data) => {
-      dispatch({ type: INITIAL_WZ, payload: data })
-      if (!region) {
-        dispatch({
-          type: CHANGE_REGION,
-          payload: data[LanguageToRegion[language] || 'GMS'],
-        })
-      } else {
-        dispatch({ type: UPDATE_REGION_VERSION, payload: data[region].version })
-      }
-    })
-  }, [])
-  const handleChangeWz = (value) =>
-    dispatch({
-      type: CHANGE_REGION,
-      payload: value,
-    })
-  return { region, handleChangeWz }
-}
-
 function ApparanceTabs({ t, i18n }) {
-  const { region, handleChangeWz } = useInitWz(i18n.language)
+  const [region] = useStore('meta.region.region', '')
   const [tab, changeTab] = useState(ApparanceTabMapping[0].key)
   const translateTab = useMemo(
     () => ApparanceTabMapping.map(evolve({ tab: t })),
@@ -112,12 +89,6 @@ function ApparanceTabs({ t, i18n }) {
                 />
               ),
             }}
-            extra={
-              <Select value={region} onChange={handleChangeWz} name="region">
-                <Select.Option value="GMS">English</Select.Option>
-                <Select.Option value="CMS">中文</Select.Option>
-              </Select>
-            }
           >
             <TabResizer />
             {TabMapping[tab].Component}
