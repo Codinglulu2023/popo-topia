@@ -36,7 +36,7 @@ const CharacterItem = ({ data, index, isDragDisabled }) => {
             {...provided.dragHandleProps}
             onClick={handleSelect}
           >
-            <CharacterImage characterData={data} square />
+            <CharacterImage characterData={data} square resize={0.8} />
             <div className={styles['character-name']}>{data.name || data.id}</div>
             <CharacterActions characterData={data} />
           </div>

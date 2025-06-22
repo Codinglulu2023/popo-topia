@@ -5,17 +5,17 @@ import { Slider } from 'antd'
 const Scale = ({ value, onChange }) => {
   // Convert between scale value and slider value
   const toSliderValue = (scaleValue) => {
-    if (!scaleValue) return 1 // Default to 1x if no value provided
-    if (scaleValue === 'full') return 2 // 'full' maps to 2x
+    if (!scaleValue) return 0.2 
+    if (scaleValue === 'full') return 1.5 
     if (scaleValue.startsWith('origin-')) {
       return parseFloat(scaleValue.replace('origin-', ''))
     }
-    return 1 // 'origin' maps to 1x
+    return 0.5
   }
 
   const fromSliderValue = (sliderValue) => {
-    if (sliderValue === 2) return 'full'
-    if (sliderValue === 1) return 'origin'
+    if (sliderValue === 1.5) return 'full'
+    if (sliderValue === 0.2) return 'origin'
     return `origin-${sliderValue}`
   }
 
@@ -28,9 +28,9 @@ const Scale = ({ value, onChange }) => {
   return (
     <div className="scale-container">
       <Slider
-        min={0.4}
-        max={2}
-        step={0.2}
+        min={0.2}
+        max={1.5}
+        step={0.05}
         value={toSliderValue(value)}
         onChange={handleChange}
         tooltip={{

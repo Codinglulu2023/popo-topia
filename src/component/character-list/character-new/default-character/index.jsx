@@ -19,7 +19,7 @@ const DefaultCharacter = ({ id, handleSelect }) => {
                 }`}
                 onClick={() => handleSelect(character)}
               >
-                <CharacterImage characterData={character} />
+                <CharacterImage characterData={character} resize={1.5} />
               </div>
             </Col>
           ))}

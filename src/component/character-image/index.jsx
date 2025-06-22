@@ -19,7 +19,7 @@ const notEmpty = (str) => str !== '' && str !== undefined
 const renderCharacter = (
   canvas,
   images,
-  { frame = 0, mixedCharacter, hairOpacity, faceOpacity, resize = 0.8, square = false }
+  { frame = 0, mixedCharacter, hairOpacity, faceOpacity, resize = 1.0, square = false }
 ) => {
   images.forEach(({ image, frames }, index) => {
     const ctx = canvas.getContext('2d')
@@ -29,7 +29,7 @@ const renderCharacter = (
 
     // Calculate dimensions to fit in square while maintaining aspect ratio
     if (square) {
-      const maxDimension = Math.min(canvas.width, canvas.height) * 0.9
+      const maxDimension = Math.min(canvas.width, canvas.height) * 0.95
       if (imageRatio > 1) {
         renderHeight = maxDimension
         renderWidth = maxDimension / imageRatio
@@ -107,7 +107,7 @@ const Canvas = dynamic(() => Promise.resolve(({ children, width, height, classNa
   ssr: false
 })
 
-const CharacterImage = ({ characterData, resize = 0.8, square }) => {
+const CharacterImage = ({ characterData, resize = 1.0, square }) => {
   const [regionData] = useStore('meta.region', {})
   const [isLoading, updateState] = useState(true)
   const [isClient, setIsClient] = useState(false)
