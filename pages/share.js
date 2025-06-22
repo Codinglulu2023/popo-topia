@@ -139,7 +139,7 @@ function Share({ t, i18n: { language } }) {
           <Row>
             <Col flex="1">
               <Row gutter={[8, 8]}>
-                <Col span={12}>
+                <Col span={10}>
                   <Select
                     style={{ width: '100%' }}
                     onChange={handleChangeProperty('action')}
@@ -150,7 +150,7 @@ function Share({ t, i18n: { language } }) {
                     ))}
                   </Select>
                 </Col>
-                <Col span={12}>
+                <Col span={14}>
                   {t('character_animation')}：
                   <Switch onChange={handleChangeProperty('animating')} />
                 </Col>
