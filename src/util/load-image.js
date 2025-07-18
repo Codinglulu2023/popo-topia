@@ -1,20 +1,98 @@
-import * as Omggif from 'omggif'
-import { assoc } from 'ramda'
+import * as Omggif from "omggif";
+import { assoc } from "ramda";
 
-const isGif = (url) => !!url.match(/\/animated/)
+const isGif = (url) => !!url.match(/\/animated/);
 
-const loadPng = (url) =>
+const loadPng = (url, options = {}) =>
   new Promise((resolve, reject) => {
-    const img = new Image()
+    const img = new Image();
+
+    // Setup abort handling if signal is provided
+    if (options.signal) {
+      options.signal.addEventListener("abort", () => {
+        img.src = "";
+        reject(new DOMException("Aborted", "AbortError"));
+      });
+    }
+
     img.onload = () => {
       resolve({
         image: img,
-      })
-    }
+      });
+    };
     img.onerror = () => {
-      reject()
+      reject();
+    };
+    img.src = url;
+  });
+
+const gifFrameToImage = (frame) => {
+  const image = new ImageData(frame.pixels, frame.width, frame.height);
+  const gifCanvas = document.createElement("canvas");
+  gifCanvas.width = frame.width;
+  gifCanvas.height = frame.height;
+  gifCanvas.getContext("2d").putImageData(image, 0, 0);
+  return gifCanvas;
+};
+
+const loadGif = (url, options = {}) =>
+  new Promise((resolve, reject) => {
+    fetch(url, { signal: options.signal })
+      .then((response) => response.arrayBuffer())
+      // .then((blob) => blob.arrayBuffer())
+      .then((arrayBuffer) => {
+        var reader = new Omggif.GifReader(new Uint8Array(arrayBuffer));
+        const result = new Array(reader.numFrames())
+          .fill("")
+          .map((_, index) => {
+            var frameInfo = reader.frameInfo(index);
+            frameInfo.pixels = new Uint8ClampedArray(
+              reader.width * reader.height * 4
+            );
+            reader.decodeAndBlitFrameRGBA(index, frameInfo.pixels);
+            return frameInfo;
+          })
+          .map((f) => assoc("image", gifFrameToImage(f), f));
+        resolve({
+          image: reader,
+          frames: result,
+        });
+      })
+      .catch(reject);
+  });
+
+const loadImage = (url, options = {}) =>
+  new Promise((resolve, reject) => {
+    let counter = 0,
+      timer;
+    const getImage = isGif(url) ? loadGif : loadPng;
+
+    // Handle abort signal
+    if (options.signal) {
+      options.signal.addEventListener("abort", () => {
+        clearTimeout(timer);
+        reject(new DOMException("Aborted", "AbortError"));
+      });
     }
-    img.src = url
+
+    const imageLoader = () => {
+      clearTimeout(timer);
+      if (counter <= 3) {
+        getImage(url, options)
+          .then(resolve)
+          .catch(() => {
+            counter += 1;
+            if (counter < 3) timer = setTimeout(imageLoader, 2000);
+          });
+      } else {
+        clearTimeout(timer);
+        resolve(undefined);
+      }
+    };
+    imageLoader();
+  });
+
+export default loadImage;img.src = url
   })
 
 const gifFrameToImage = (frame) => {
