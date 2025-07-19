@@ -27,7 +27,7 @@ const FaceTab = () => {
   const { id: faceId, colorId } = characterFace
   const [searchParam] = useStore('search.face')
   const [width] = useStore('search.tabWidth')
-  
+
   const facesValues = useMemo(() => Object.values(faces), [faces])
   const searchedFace = facesValues
     .filter(({ colors }) => colors && Object.keys(colors).length > 0)
@@ -35,7 +35,7 @@ const FaceTab = () => {
       ({ name, colors }) => {
         const firstColor = Object.values(colors)[0] || {}
         const requiredGender = firstColor.requiredGender
-        
+
         return name.toUpperCase().indexOf(searchParam.name.toUpperCase()) !== -1 &&
           (!searchParam.gender || requiredGender === +searchParam.gender)
       }

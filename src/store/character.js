@@ -1,4 +1,4 @@
-import { reducerCreator } from './_helper'
+import { reducerCreator } from "./_helper";
 
 import {
   find,
@@ -21,33 +21,38 @@ import {
   append,
   curry,
   equals,
-} from 'ramda'
+} from "ramda";
 
-export const CHARACTER_CHANGE = 'CHARACTER_CHANGE'
-export const CHARACTER_REORDER = 'CHARACTER_REORDER'
-export const CHARACTER_INITIAL = 'CHARACTER_INITIAL'
-export const CHARACTER_APPEND = 'CHARACTER_APPEND'
-export const CHARACTER_UPDATE = 'CHARACTER_UPDATE'
-export const CHARACTER_DUPLICATE = 'CHARACTER_DUPLICATE'
-export const CHARACTER_DELETE = 'CHARACTER_DELETE'
+export const CHARACTER_CHANGE = "CHARACTER_CHANGE";
+export const CHARACTER_REORDER = "CHARACTER_REORDER";
+export const CHARACTER_INITIAL = "CHARACTER_INITIAL";
+export const CHARACTER_APPEND = "CHARACTER_APPEND";
+export const CHARACTER_UPDATE = "CHARACTER_UPDATE";
+export const CHARACTER_DUPLICATE = "CHARACTER_DUPLICATE";
+export const CHARACTER_DELETE = "CHARACTER_DELETE";
 
 const initialState = {
   characters: [],
   current: {},
   lastId: 1000000,
-}
+};
 
-const findCharacterById = (id, characters) => find(propEq('id', id), characters)
-const findCharacterIndexById = curry((id, characters) =>
-  findIndex(propEq('id', id), characters)
-)
+// Ensure id comparison works regardless of string/number type
+const findCharacterById = (id, characters) => {
+  const stringId = id.toString();
+  return find((char) => char.id.toString() === stringId, characters);
+};
+const findCharacterIndexById = curry((id, characters) => {
+  const stringId = id.toString();
+  return findIndex((char) => char.id.toString() === stringId, characters);
+});
 const SaveToStorage = (state) => {
   localStorage.setItem(
-    'POPOTOPIA_characters',
+    "POPOTOPIA_characters",
     JSON.stringify(state.characters)
-  )
-  return state
-}
+  );
+  return state;
+};
 
 const reducer = reducerCreator(initialState, {
   [CHARACTER_CHANGE]: (state, payload) =>
@@ -60,7 +65,7 @@ const reducer = reducerCreator(initialState, {
         characters: concat(
           __,
           (Array.isArray(payload) ? payload : [payload]).map((c, index) =>
-            assoc('id', state.lastId + 1 + index, c)
+            assoc("id", state.lastId + 1 + index, c)
           )
         ),
         lastId: add((Array.isArray(payload) ? payload : [payload]).length),
@@ -77,11 +82,11 @@ const reducer = reducerCreator(initialState, {
   [CHARACTER_APPEND]: (state, payload) =>
     pipe(
       evolve({
-        characters: characters => [
+        characters: (characters) => [
           ...(Array.isArray(payload) ? payload : [payload]).map((c, index) =>
-            assoc('id', state.lastId + 1 + index, c)
+            assoc("id", state.lastId + 1 + index, c)
           ),
-          ...characters
+          ...characters,
         ],
         lastId: add((Array.isArray(payload) ? payload : [payload]).length),
       }),
@@ -106,7 +111,7 @@ const reducer = reducerCreator(initialState, {
     pipe(
       evolve({
         characters: insert(
-          findIndex(propEq('id', payload), state.characters),
+          findIndex(propEq("id", payload), state.characters),
           mergeRight(findCharacterById(payload, state.characters), {
             id: state.lastId + 1,
           })
@@ -125,9 +130,9 @@ const reducer = reducerCreator(initialState, {
       }),
       SaveToStorage
     )(state),
-})
+});
 
 export default {
   initialState,
   reducer,
-}
+};

@@ -120,6 +120,28 @@ const Canvas = dynamic(
 );
 
 const CharacterImage = ({ characterData, resize = 1.0, square }) => {
+  // Early return with a placeholder if characterData is invalid
+  if (!characterData || typeof characterData !== "object") {
+    console.warn(
+      "CharacterImage received invalid characterData:",
+      characterData
+    );
+    return (
+      <div
+        style={{
+          width: square ? "200px" : "200px",
+          height: square ? "200px" : "300px",
+          background: "F0F0F0_1F0F0F0_1",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <span>No character data</span>
+      </div>
+    );
+  }
+
   const [regionData] = useStore("meta.region", {});
   const [isLoading, updateState] = useState(true);
   const [isClient, setIsClient] = useState(false);
@@ -162,8 +184,21 @@ const CharacterImage = ({ characterData, resize = 1.0, square }) => {
     let mixedFaceCharacter;
     let hairOpacity = 1;
     let faceOpacity = 1;
+
+    // Additional safety check for characterData and its properties
     const hasCharacter =
-      !isEmpty(characterData) && !isNil(characterData) && characterData.skin;
+      !isEmpty(characterData) &&
+      !isNil(characterData) &&
+      characterData.skin &&
+      characterData.selectedItems;
+
+    console.log("CharacterImage useMemo with data:", {
+      hasCharacter,
+      skin: characterData.skin,
+      selectedItems: characterData.selectedItems
+        ? Object.keys(characterData.selectedItems)
+        : null,
+    });
     const dataInformation = {
       ...regionData,
       square,

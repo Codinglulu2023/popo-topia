@@ -12,6 +12,10 @@ import {
   faEyeDropper,
   faHatCowboySide,
   faTshirt,
+  faShoePrints,
+  faPaw,
+  faKhanda,
+  faWind,
 } from "@fortawesome/free-solid-svg-icons";
 import { Card, Select, Row, Col } from "antd";
 import Tab from "./tab";
@@ -23,6 +27,10 @@ import MixDyeHairTab from "./mix-dye-hair-tab";
 import MixDyeFaceTab from "./mix-dye-face-tab";
 import HatTab from "./hat-tab";
 import OverallTab from "./overall-tab";
+import ShoesTab from "./shoes-tab";
+import PetTab from "./pet-tab";
+import WeaponTab from "./weapon-tab";
+import CapeTab from "./cape-tab";
 import History from "./history";
 import TabResizer from "./tab-resizer";
 
@@ -56,6 +64,30 @@ const ApparanceTabMapping = [
     tab: "tab_overall",
     icon: faTshirt,
     Component: <OverallTab />,
+  },
+  {
+    key: "shoes",
+    tab: "tab_shoes",
+    icon: faShoePrints,
+    Component: <ShoesTab />,
+  },
+  {
+    key: "pet",
+    tab: "tab_pet",
+    icon: faPaw,
+    Component: <PetTab />,
+  },
+  {
+    key: "weapon",
+    tab: "tab_weapon",
+    icon: faKhanda,
+    Component: <WeaponTab />,
+  },
+  {
+    key: "cape",
+    tab: "tab_cape",
+    icon: faWind,
+    Component: <CapeTab />,
   },
 ];
 

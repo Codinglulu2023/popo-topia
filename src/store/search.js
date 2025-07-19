@@ -1,27 +1,43 @@
-import { reducerCreator } from './_helper'
+import { reducerCreator } from "./_helper";
 
-export const SEARCH_UPDATE = 'SEARCH_UPDATE'
-export const WIDTH_UPDATE = 'WIDTH_UPDATE'
+export const SEARCH_UPDATE = "SEARCH_UPDATE";
+export const WIDTH_UPDATE = "WIDTH_UPDATE";
 
 const initialState = {
   hair: {
-    name: '',
-    gender: '',
+    name: "",
+    gender: "",
   },
   face: {
-    name: '',
-    gender: '',
+    name: "",
+    gender: "",
   },
   hat: {
-    name: '',
-    gender: '',
+    name: "",
+    gender: "",
   },
   overall: {
-    name: '',
-    gender: '',
+    name: "",
+    gender: "",
+  },
+  shoes: {
+    name: "",
+    gender: "",
+  },
+  pet: {
+    name: "",
+    gender: "",
+  },
+  weapon: {
+    name: "",
+    gender: "",
+  },
+  cape: {
+    name: "",
+    gender: "",
   },
   tabWidth: 300,
-}
+};
 
 const reducer = reducerCreator(initialState, {
   [SEARCH_UPDATE]: (state, { type, field, value }) => ({
@@ -35,9 +51,9 @@ const reducer = reducerCreator(initialState, {
     ...state,
     tabWidth: payload,
   }),
-})
+});
 
 export default {
   initialState,
   reducer,
-}
+};

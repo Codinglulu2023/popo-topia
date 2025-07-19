@@ -35,7 +35,7 @@ const HairTab = () => {
       ({ name, colors }) => {
         const firstColor = Object.values(colors)[0] || {}
         const requiredGender = firstColor.requiredGender
-        
+
         return name.toUpperCase().indexOf(searchParam.name.toUpperCase()) !== -1 &&
           (!searchParam.gender || requiredGender === +searchParam.gender)
       }

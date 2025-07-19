@@ -15,8 +15,12 @@ import metaReducer from "./meta";
 import characterReducer from "./character";
 import hatReducer from "./hat";
 import overallReducer from "./overall";
+import shoesReducer from "./shoes";
+import petReducer from "./pet";
+import weaponReducer from "./weapon";
+import capeReducer from "./cape";
 
-import { isNil, prop, curry, path, pickAll } from "ramda";
+import { isNil, prop, curry, path, pickAll, pipe } from "ramda";
 
 const GlobalStore = createContext({});
 
@@ -28,6 +32,10 @@ const [combinedReducers, initialState] = combineReducer({
   search: searchReducer,
   hat: hatReducer,
   overall: overallReducer,
+  shoes: shoesReducer,
+  pet: petReducer,
+  weapon: weaponReducer,
+  cape: capeReducer,
   history: historyReducer,
 });
 
@@ -63,7 +71,13 @@ export const useStore = (keyPath, initialValue = null) => {
     keys = [keyPath];
   }
   let result = useContextSelector(GlobalStore, path(keys));
-  if (
+
+  // Handle null/undefined result
+  if (result == null) {
+    result = initialValue;
+  }
+  // Handle empty object result
+  else if (
     initialValue !== null &&
     result.constructor === Object &&
     Object.keys(result).length === 0

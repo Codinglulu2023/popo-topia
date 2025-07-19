@@ -1,41 +1,44 @@
-export default {
+
+const defaultCharacter = {
   id: 100000000,
-  type: 'character',
-  action: 'stand1',
-  emotion: 'default',
-  skin: '2000',
-  frame: 0,
-  mercEars: false,
-  illiumEars: false,
+  type: "character",
+  action: "stand1",
+  emotion: "default",
+  skin: "2000",
+  ears: false,
+  highEars: false,
+  illumEars: false,
   highFloraEars: false,
   selectedItems: {
-    Body: {
-      id: 2000,
-      region: 'TWMS',
-      version: '228',
-    },
+    Id: 2000,
+    region: "TMS",
+    version: "228",
     Head: {
       id: 12000,
-      region: 'TWMS',
-      version: '228',
+      name: "Default Head",
+      region: "TMS",
+      version: "228"
     },
     Face: {
       requiredGender: 1,
-      name: '새초롬 얼굴',
-      id: 28087,
-      region: 'KMS',
-      version: '338',
+      name: "Default Face",
+      id: 28007,
+      region: "KMS",
+      version: "330"
     },
     Hair: {
       requiredGender: 2,
-      name: '黑色齊眉自然造型',
+      name: "Default Hair",
       id: 30300,
-      region: 'TWMS',
-      version: '228',
-    },
+      region: "KMS",
+      version: "228"
+    }
   },
-  fhSnap: true,
   flipX: false,
-  name: '中文',
+  flipY: false,
+  name: "Default Character",
   animating: false,
-}
+  $map$: true
+};
+
+export default defaultCharacter;
