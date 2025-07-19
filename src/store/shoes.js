@@ -1,8 +1,8 @@
-import { reducerCreator } from './_helper'
+import { reducerCreator } from "./_helper";
 
-export const SHOES_INITIAL = 'SHOES_INITIAL'
+export const SHOES_INITIAL = "SHOES_INITIAL";
 
-const initialState = []
+const initialState = [];
 const reducer = reducerCreator(initialState, {
   [SHOES_INITIAL]: (state, payload) => payload,
 });
