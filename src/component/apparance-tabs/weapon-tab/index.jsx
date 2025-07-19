@@ -19,19 +19,17 @@ const weaponRef = createRef();
 
 const WeaponTab = () => {
   const [isFirstRender, updateFirstRender] = useState(true);
-  const [weapons, dispatch] = useStore("weapons");
+  const [weapons, dispatch] = useStore("weapon");
   const { region, version, weapon: weaponRegion } = useWeaponCheck();
   const [currentWeapon] = useStore("meta.character.weapon");
   const [searchParam] = useStore("search.weapon", { name: "" });
   const [width] = useStore("search.tabWidth");
-
   const searchedWeapons = weapons.filter(
     ({ name = "", requiredGender }) =>
       name.toUpperCase().indexOf((searchParam.name || "").toUpperCase()) !== -1
   );
-
-  useEffect(() => {
-    return () => {
+  useEffect(
+    () => () => {
       dispatch({
         type: SEARCH_UPDATE,
         payload: {
@@ -40,10 +38,10 @@ const WeaponTab = () => {
           value: weaponRef?.current?.state?.scrollTop || 0,
         },
       });
-    };
-  }, []);
-
-  const COLUMN_COUNT = width < 480 ? 4 : 5;
+    },
+    []
+  );
+  const COLUMN_COUNT = width < 400 ? 4 : 5;
   const initHeight = useMemo(() => {
     if (searchParam.scrollTop && isFirstRender) {
       updateFirstRender(false);
@@ -56,11 +54,11 @@ const WeaponTab = () => {
       return index !== -1 ? (Math.floor(index / COLUMN_COUNT) - 1) * 95 : 0;
     }
   }, [searchedWeapons.length, COLUMN_COUNT]);
-
-  const renderKey = useMemo(() => Math.random().toString(36).slice(2, 7), []);
-  const itemHeight = 95;
+  const renderKey = useMemo(
+    () => Math.random().toString(36).slice(2, 7),
+    [initHeight]
+  );
   const perWidth = width / COLUMN_COUNT;
-
   return (
     <div>
       <Search />
@@ -68,26 +66,26 @@ const WeaponTab = () => {
         columnCount={COLUMN_COUNT}
         columnWidth={perWidth}
         rowCount={Math.ceil(searchedWeapons.length / COLUMN_COUNT)}
-        rowHeight={itemHeight}
+        rowHeight={95}
         width={width}
         height={350}
         itemData={searchedWeapons}
         initialScrollTop={initHeight}
-        key={`${renderKey}-${weaponRegion}`}
+        key={`weapon-${renderKey}-${weaponRegion}`}
         ref={weaponRef}
       >
         {({ columnIndex, rowIndex, data, style }) => {
-          const itemIndex = rowIndex * COLUMN_COUNT + columnIndex;
-          const item = data[itemIndex];
           return (
             <Image
-              data={item}
-              style={style}
-              rowIndex={rowIndex}
-              columnIndex={columnIndex}
-              region={region}
-              version={version}
-              columnCount={COLUMN_COUNT}
+              {...{
+                data,
+                style,
+                columnIndex,
+                rowIndex,
+                region,
+                version,
+                columnCount: COLUMN_COUNT,
+              }}
             />
           );
         }}

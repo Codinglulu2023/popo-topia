@@ -24,14 +24,12 @@ const ShoesTab = () => {
   const [currentShoes] = useStore("meta.character.shoes");
   const [searchParam] = useStore("search.shoes", { name: "" });
   const [width] = useStore("search.tabWidth");
-
   const searchedShoes = shoes.filter(
     ({ name = "", requiredGender }) =>
       name.toUpperCase().indexOf((searchParam.name || "").toUpperCase()) !== -1
   );
-
-  useEffect(() => {
-    () => {
+  useEffect(
+    () => () => {
       dispatch({
         type: SEARCH_UPDATE,
         payload: {
@@ -40,58 +38,59 @@ const ShoesTab = () => {
           value: shoesRef?.current?.state?.scrollTop || 0,
         },
       });
-    };
-  }, []);
-
-  const COLUMN_COUNT = width < 480 ? 4 : 5;
+    },
+    []
+  );
+  const COLUMN_COUNT = width < 400 ? 4 : 5;
   const initHeight = useMemo(() => {
     if (searchParam.scrollTop && isFirstRender) {
       updateFirstRender(false);
       return searchParam.scrollTop;
     } else {
-      const index = searchedShoes.findIndex(
-        propEq("id", currentShoes.id)
-      );
+      const index =
+        currentShoes && currentShoes.id
+          ? searchedShoes.findIndex(propEq("id", currentShoes.id))
+          : -1;
       return index !== -1 ? (Math.floor(index / COLUMN_COUNT) - 1) * 95 : 0;
     }
   }, [searchedShoes.length, COLUMN_COUNT]);
-
-  const renderKey = useMemo(() => Math.random().toString(36).slice(2, 7), []);
-  const itemHeight = 95;
+  const renderKey = useMemo(
+    () => Math.random().toString(36).slice(2, 7),
+    [initHeight]
+  );
   const perWidth = width / COLUMN_COUNT;
-
   return (
-    <>
+    <div>
       <Search />
       <FixedSizeGrid
         columnCount={COLUMN_COUNT}
         columnWidth={perWidth}
         rowCount={Math.ceil(searchedShoes.length / COLUMN_COUNT)}
-        rowHeight={itemHeight}
+        rowHeight={95}
         width={width}
         height={350}
         itemData={searchedShoes}
         initialScrollTop={initHeight}
-        key={`${renderKey}-${shoesRegion}`}
+        key={`shoes-${renderKey}-${shoesRegion}`}
         ref={shoesRef}
       >
         {({ columnIndex, rowIndex, data, style }) => {
-          const itemIndex = rowIndex * COLUMN_COUNT + columnIndex;
-          const item = data[itemIndex];
           return (
             <Image
-              data={item}
-              rowIndex={rowIndex}
-              columnIndex={columnIndex}
-              style={style}
-              region={region}
-              version={version}
-              columnCount={COLUMN_COUNT}
+              {...{
+                data,
+                style,
+                columnIndex,
+                rowIndex,
+                region,
+                version,
+                columnCount: COLUMN_COUNT,
+              }}
             />
           );
         }}
       </FixedSizeGrid>
-    </>
+    </div>
   );
 };
 

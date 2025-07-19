@@ -19,7 +19,6 @@ const Search = ({ t }) => {
     },
     [dispatch]
   );
-
   return (
     <Col span={24} className="pb-4">
       <Input

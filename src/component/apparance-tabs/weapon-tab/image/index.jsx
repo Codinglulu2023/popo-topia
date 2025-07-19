@@ -18,21 +18,20 @@ const Image = ({
   const [weapon, dispatch] = useStore("meta.character.weapon");
   const item = data[columnIndex + columnCount * rowIndex] || {};
   const itemId = item.id;
-  const src = `https://maplestory.io/api/${region || "gms"}/${version || "214"}/item/${itemId}/icon`;
-
-  const isSelected = weapon && weapon.id === itemId;
+  const src = `https://maplestory.io/api/${region || "gms"}/${
+    version || "214"
+  }/item/${itemId || ""}/icon`;
+  const isSelected = weapon && weapon.id && weapon.id === itemId;
   const handleChange = useCallback(() => {
     const updateData = {
       id: itemId,
       region,
       version,
     };
-
     dispatch({
       type: UPDATE_CHARACTER,
       payload: { weapon: updateData },
     });
-
     dispatch({
       type: APPEND_HISTORY,
       payload: {
@@ -41,8 +40,7 @@ const Image = ({
         ...updateData,
       },
     });
-  }, [dispatch, itemId, region, version, item.name]);
-
+  }, []);
   return (
     <ImageItem
       style={style}
