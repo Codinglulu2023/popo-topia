@@ -19,6 +19,12 @@ import shoesReducer from "./shoes";
 import petReducer from "./pet";
 import weaponReducer from "./weapon";
 import capeReducer from "./cape";
+import glovesReducer from "./gloves";
+import earringsReducer from "./earrings";
+import ringsReducer from "./rings";
+import shieldsReducer from "./shields";
+import faceaccReducer from "./faceacc";
+import eyeaccReducer from "./eyeacc";
 
 import { isNil, prop, curry, path, pickAll, pipe } from "ramda";
 
@@ -36,6 +42,12 @@ const [combinedReducers, initialState] = combineReducer({
   pet: petReducer,
   weapon: weaponReducer,
   cape: capeReducer,
+  gloves: glovesReducer,
+  earrings: earringsReducer,
+  rings: ringsReducer,
+  shields: shieldsReducer,
+  faceacc: faceaccReducer,
+  eyeacc: eyeaccReducer,
   history: historyReducer,
 });
 

@@ -30,7 +30,12 @@ const Image = ({
     };
     dispatch({
       type: UPDATE_CHARACTER,
-      payload: { weapon: updateData },
+      payload: { 
+        weapon: updateData,
+        selectedItems: {
+          Weapon: updateData, // Capitalize to match strucutre in character data
+        },
+      },
     });
     dispatch({
       type: APPEND_HISTORY,

@@ -21,31 +21,8 @@ const applyChangesCharacter = function applyChangesCharacter(
   characterChanges,
   regionData
 ) {
-  // Debug logging to help identify issues
-  console.log("applyChangesCharacter called with:", {
-    character: character
-      ? { id: character.id, selectedItems: !!character.selectedItems }
-      : null,
-    characterChanges: characterChanges
-      ? {
-          hair: !!characterChanges.hair,
-          face: !!characterChanges.face,
-          overall: !!characterChanges.overall,
-          hat: !!characterChanges.hat,
-          skin: !!characterChanges.skin,
-        }
-      : null,
-    regionData: !!regionData,
-  });
-
-  if (isEmpty(character) || isNil(character)) {
-    console.log("Character is empty or nil, returning unchanged");
-    return character;
-  }
-
-  // Ensure characterChanges has all required properties
-  if (!characterChanges) {
-    console.log("characterChanges is undefined, returning unchanged character");
+  // Basic validation
+  if (isEmpty(character) || isNil(character) || !characterChanges) {
     return character;
   }
 
@@ -204,6 +181,122 @@ const applyChangesCharacter = function applyChangesCharacter(
       copyCharacter.selectedItems.Cape || {},
       characterChanges.cape
     );
+    copyCharacter.isChange = true;
+  }
+
+  // Handle gloves changes
+  if (
+    characterChanges.gloves &&
+    characterChanges.gloves.id &&
+    (!copyCharacter.selectedItems.Gloves ||
+      characterChanges.gloves.id !==
+        (copyCharacter.selectedItems.Gloves &&
+          copyCharacter.selectedItems.Gloves.id))
+  ) {
+    // Update gloves
+
+    // Update the gloves in selectedItems
+    copyCharacter.selectedItems.Gloves = mergeRight(
+      copyCharacter.selectedItems.Gloves || {},
+      characterChanges.gloves
+    );
+
+    // Mark character as changed
+    copyCharacter.isChange = true;
+  }
+
+  // Handle earrings changes
+  if (
+    characterChanges.earrings &&
+    characterChanges.earrings.id &&
+    (!copyCharacter.selectedItems.Earrings ||
+      characterChanges.earrings.id !==
+        (copyCharacter.selectedItems.Earrings &&
+          copyCharacter.selectedItems.Earrings.id))
+  ) {
+    // Update earrings in selectedItems
+    copyCharacter.selectedItems.Earrings = mergeRight(
+      copyCharacter.selectedItems.Earrings || {},
+      characterChanges.earrings
+    );
+
+    // Mark character as changed
+    copyCharacter.isChange = true;
+  }
+
+  // Handle rings changes
+  if (
+    characterChanges.rings &&
+    characterChanges.rings.id &&
+    (!copyCharacter.selectedItems.Rings ||
+      characterChanges.rings.id !==
+        (copyCharacter.selectedItems.Rings &&
+          copyCharacter.selectedItems.Rings.id))
+  ) {
+    // Update rings in selectedItems
+    copyCharacter.selectedItems.Rings = mergeRight(
+      copyCharacter.selectedItems.Rings || {},
+      characterChanges.rings
+    );
+
+    // Mark character as changed
+    copyCharacter.isChange = true;
+  }
+
+  // Handle shields changes
+  if (
+    characterChanges.shields &&
+    characterChanges.shields.id &&
+    (!copyCharacter.selectedItems.Shields ||
+      characterChanges.shields.id !==
+        (copyCharacter.selectedItems.Shields &&
+          copyCharacter.selectedItems.Shields.id))
+  ) {
+    // Update shields in selectedItems
+    copyCharacter.selectedItems.Shields = mergeRight(
+      copyCharacter.selectedItems.Shields || {},
+      characterChanges.shields
+    );
+
+    // Mark character as changed
+    copyCharacter.isChange = true;
+  }
+
+  // Handle face accessory changes
+  if (
+    characterChanges.faceacc &&
+    characterChanges.faceacc.id &&
+    (!copyCharacter.selectedItems.FaceAccessory ||
+      characterChanges.faceacc.id !==
+        (copyCharacter.selectedItems.FaceAccessory &&
+          copyCharacter.selectedItems.FaceAccessory.id))
+  ) {
+    // Update face accessory in selectedItems
+    copyCharacter.selectedItems.FaceAccessory = mergeRight(
+      copyCharacter.selectedItems.FaceAccessory || {},
+      characterChanges.faceacc
+    );
+
+    // Mark character as changed
+    copyCharacter.isChange = true;
+  }
+
+  // Handle eye accessory changes
+  if (
+    characterChanges.eyeacc &&
+    characterChanges.eyeacc.id &&
+    (!copyCharacter.selectedItems.EyeAccessory ||
+      characterChanges.eyeacc.id !==
+        (copyCharacter.selectedItems.EyeAccessory &&
+          copyCharacter.selectedItems.EyeAccessory.id))
+  ) {
+    // Update eye accessory in selectedItems
+    copyCharacter.selectedItems.EyeAccessory = mergeRight(
+      copyCharacter.selectedItems.EyeAccessory || {},
+      characterChanges.eyeacc
+    );
+
+    // Mark character as changed
     copyCharacter.isChange = true;
   }
   // has mix-dye hair

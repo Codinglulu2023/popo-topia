@@ -1,44 +1,49 @@
-
+// Default character template
 const defaultCharacter = {
   id: 100000000,
   type: "character",
   action: "stand1",
   emotion: "default",
   skin: "2000",
-  ears: false,
-  highEars: false,
-  illumEars: false,
+  frame: 0,
+  mercEars: false,
+  illiumEars: false,
   highFloraEars: false,
   selectedItems: {
-    Id: 2000,
-    region: "TMS",
-    version: "228",
+    Body: {
+      id: 2000,
+      region: "TWMS",
+      version: "228",
+    },
     Head: {
       id: 12000,
-      name: "Default Head",
-      region: "TMS",
-      version: "228"
+      region: "TWMS",
+      version: "228",
     },
     Face: {
       requiredGender: 1,
       name: "Default Face",
-      id: 28007,
+      id: 28087,
       region: "KMS",
-      version: "330"
+      version: "338",
     },
     Hair: {
       requiredGender: 2,
       name: "Default Hair",
       id: 30300,
-      region: "KMS",
-      version: "228"
-    }
+      region: "TWMS",
+      version: "228",
+    },
+    Gloves: {
+      id: 1082002, // Black Work Gloves - using correct ID format
+      region: "TWMS",
+      version: "228",
+    },
   },
+  fhSnap: true,
   flipX: false,
-  flipY: false,
   name: "Default Character",
   animating: false,
-  $map$: true
 };
 
 export default defaultCharacter;

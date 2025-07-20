@@ -24,6 +24,10 @@ const initialState = {
     name: "",
     gender: "",
   },
+  gloves: {
+    name: "",
+    gender: "",
+  },
   pet: {
     name: "",
     gender: "",

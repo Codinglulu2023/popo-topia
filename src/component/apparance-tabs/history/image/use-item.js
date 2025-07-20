@@ -39,6 +39,9 @@ const TypeMapping = {
   cape: {
     payload: (data) => ({ cape: pickData(data) }),
   },
+  gloves: {
+    payload: (data) => ({ gloves: pickData(data) }),
+  },
   skin: {
     payload: (data) => ({ hair: pickData(data) }),
     src: ({ region, version, id }) =>

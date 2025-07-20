@@ -30,7 +30,12 @@ const Image = ({
     };
     dispatch({
       type: UPDATE_CHARACTER,
-      payload: { cape: updateData },
+      payload: { 
+        cape: updateData,
+        selectedItems: {
+          Cape: updateData, // Capitalize to match structure in character data
+        },
+      },
     });
     dispatch({
       type: APPEND_HISTORY,

@@ -13,9 +13,15 @@ import {
   faHatCowboySide,
   faTshirt,
   faShoePrints,
+  faMitten,
   faPaw,
   faKhanda,
   faWind,
+  faGem,
+  faRing,
+  faShieldAlt,
+  faGlasses,
+  faEye,
 } from "@fortawesome/free-solid-svg-icons";
 import { Card, Select, Row, Col } from "antd";
 import Tab from "./tab";
@@ -28,6 +34,12 @@ import MixDyeFaceTab from "./mix-dye-face-tab";
 import HatTab from "./hat-tab";
 import OverallTab from "./overall-tab";
 import ShoesTab from "./shoes-tab";
+import GlovesTab from "./gloves-tab";
+import EarringsTab from "./earrings-tab";
+import RingsTab from "./rings-tab";
+import ShieldsTab from "./shields-tab";
+import FaceAccTab from "./faceacc-tab";
+import EyeAccTab from "./eyeacc-tab";
 import PetTab from "./pet-tab";
 import WeaponTab from "./weapon-tab";
 import CapeTab from "./cape-tab";
@@ -72,6 +84,42 @@ const ApparanceTabMapping = [
     Component: <ShoesTab />,
   },
   {
+    key: "gloves",
+    tab: "tab_gloves",
+    icon: faMitten,
+    Component: <GlovesTab />,
+  },
+  {
+    key: "earrings",
+    tab: "tab_earrings",
+    icon: faGem,
+    Component: <EarringsTab />,
+  },
+  {
+    key: "rings",
+    tab: "tab_rings",
+    icon: faRing,
+    Component: <RingsTab />,
+  },
+  {
+    key: "shields",
+    tab: "tab_shields",
+    icon: faShieldAlt,
+    Component: <ShieldsTab />,
+  },
+  {
+    key: "faceacc",
+    tab: "tab_faceacc",
+    icon: faGlasses,
+    Component: <FaceAccTab />,
+  },
+  {
+    key: "eyeacc",
+    tab: "tab_eyeacc",
+    icon: faEye,
+    Component: <EyeAccTab />,
+  },
+  {
     key: "pet",
     tab: "tab_pet",
     icon: faPaw,
@@ -97,12 +145,20 @@ const TabMapping = ApparanceTabMapping.reduce(
 );
 
 function ApparanceTabs({ t, i18n }) {
+  console.log("ApparanceTabs rendering");
+  console.log("Tab mappings:", ApparanceTabMapping);
+
   const [region] = useStore("meta.region.region", "");
   const [tab, changeTab] = useState(ApparanceTabMapping[0].key);
-  const translateTab = useMemo(
-    () => ApparanceTabMapping.map(evolve({ tab: t })),
-    [i18n.language]
-  );
+
+  // Log the current tab for debugging
+  console.log("Current tab:", tab);
+
+  const translateTab = useMemo(() => {
+    const mapped = ApparanceTabMapping.map(evolve({ tab: t }));
+    console.log("Translated tabs:", mapped);
+    return mapped;
+  }, [i18n.language]);
   return useMemo(
     () => (
       <Row style={{ height: "100%" }}>
@@ -123,6 +179,7 @@ function ApparanceTabs({ t, i18n }) {
             }}
           >
             <TabResizer />
+            {/* Regular tab component */}
             {TabMapping[tab].Component}
           </Card>
         </Col>

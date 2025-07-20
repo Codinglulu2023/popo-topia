@@ -20,6 +20,12 @@ const initialState = {
     hat: "",
     shoes: "",
     pet: "",
+    gloves: "",
+    earrings: "",
+    rings: "",
+    shields: "",
+    faceacc: "",
+    eyeacc: "",
   },
   character: {
     skin: {
@@ -43,6 +49,36 @@ const initialState = {
       version: "",
     },
     pet: {
+      id: "",
+      region: "",
+      version: "",
+    },
+    gloves: {
+      id: "",
+      region: "",
+      version: "",
+    },
+    earrings: {
+      id: "",
+      region: "",
+      version: "",
+    },
+    rings: {
+      id: "",
+      region: "",
+      version: "",
+    },
+    shields: {
+      id: "",
+      region: "",
+      version: "",
+    },
+    faceacc: {
+      id: "",
+      region: "",
+      version: "",
+    },
+    eyeacc: {
       id: "",
       region: "",
       version: "",

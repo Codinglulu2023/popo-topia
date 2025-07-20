@@ -6,13 +6,7 @@ import getSelectedItemInfo from "@utils/get-selected-item-info";
 import { pickAll } from "ramda";
 
 const getCharacterUpdateData = function getCharacterUpdateData(character) {
-  // Debug logging and null check
-  console.log("getCharacterUpdateData called with:", {
-    characterId: character?.id,
-    hasSelectedItems: !!character?.selectedItems,
-    hasSkin: !!character?.skin,
-    hasMixDye: !!character?.mixDye,
-  });
+  // Simple null check
 
   // Early return with safe defaults if character is null/undefined
   if (!character) {
@@ -29,6 +23,16 @@ const getCharacterUpdateData = function getCharacterUpdateData(character) {
       mixFaceOpacity: 0.5,
       overall: { id: "" },
       hat: { id: "" },
+      shoes: { id: "" },
+      pet: { id: "" },
+      weapon: { id: "" },
+      cape: { id: "" },
+      gloves: { id: "" },
+      earrings: { id: "" },
+      rings: { id: "" },
+      shields: { id: "" },
+      faceacc: { id: "" },
+      eyeacc: { id: "" },
     };
   }
 
@@ -53,6 +57,12 @@ const getCharacterUpdateData = function getCharacterUpdateData(character) {
   const pet = getSelectedItemInfo(character, "Pet");
   const weapon = getSelectedItemInfo(character, "Weapon");
   const cape = getSelectedItemInfo(character, "Cape");
+  const gloves = getSelectedItemInfo(character, "Gloves");
+  const earrings = getSelectedItemInfo(character, "Earrings");
+  const rings = getSelectedItemInfo(character, "Rings");
+  const shields = getSelectedItemInfo(character, "Shields");
+  const faceacc = getSelectedItemInfo(character, "FaceAccessory");
+  const eyeacc = getSelectedItemInfo(character, "EyeAccessory");
 
   return {
     name,
@@ -82,6 +92,12 @@ const getCharacterUpdateData = function getCharacterUpdateData(character) {
     pet,
     weapon,
     cape,
+    gloves,
+    earrings,
+    rings,
+    shields,
+    faceacc,
+    eyeacc,
   };
 };
 
